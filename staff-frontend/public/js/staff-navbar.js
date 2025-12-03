@@ -36,11 +36,6 @@
                 <i class="bi bi-ticket-detailed me-1"></i>My Tickets
               </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="chat.html">
-                <i class="bi bi-chat-dots me-1"></i>Chat
-              </a>
-            </li>
           </ul>
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
@@ -134,7 +129,7 @@
                 const user = await response.json();
                 const usernameElement = document.getElementById('staffUsername');
                 if (usernameElement) {
-                    usernameElement.textContent = user.Username || user.FullName || 'Staff';
+                    usernameElement.textContent = user.fullName || user.username || 'Staff';
                 }
             } else if (response.status === 401) {
                 // Token expired or invalid
