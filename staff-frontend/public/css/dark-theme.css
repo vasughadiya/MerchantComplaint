@@ -1,0 +1,181 @@
+/* Dark Theme CSS for Staff Panel */
+:root {
+    /* Dark theme colors */
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --card: #334155;
+    --border: #475569;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #0ea5e9;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+    
+    /* Input specific */
+    --input-bg: #1e293b;
+    --input-border: #475569;
+    --input-focus: #0ea5e9;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.navbar {
+    background: var(--panel) !important;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand, 
+.navbar-nav .nav-link {
+    color: var(--text) !important;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--accent) !important;
+}
+
+.dropdown-menu {
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.dropdown-item {
+    color: var(--text);
+}
+
+.dropdown-item:hover {
+    background: var(--panel);
+    color: var(--accent);
+}
+
+.btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background: #0284c7;
+    border-color: #0284c7;
+}
+
+.btn-success {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.btn-outline-primary {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-outline-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.form-control {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text);
+}
+
+.form-control:focus {
+    background: var(--input-bg);
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.25);
+    color: var(--text);
+}
+
+.form-select {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text);
+}
+
+.form-select:focus {
+    background: var(--input-bg);
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.25);
+    color: var(--text);
+}
+
+.table {
+    color: var(--text);
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--border);
+    background: var(--panel);
+}
+
+.table td, .table th {
+    border-top: 1px solid var(--border);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > td,
+.table-striped > tbody > tr:nth-of-type(odd) > th {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.badge {
+    font-size: 0.75rem;
+}
+
+.text-muted {
+    color: var(--muted) !important;
+}
+
+.border {
+    border-color: var(--border) !important;
+}
+
+.alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--info);
+    color: #dbeafe;
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--warning);
+    color: #fef3c7;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--success);
+    color: #bbf7d0;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--danger);
+    color: #fecaca;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--panel);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+}

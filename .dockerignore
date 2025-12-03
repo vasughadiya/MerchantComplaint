@@ -1,0 +1,7 @@
+# Ignore Visual Studio and Rider specific files
+.vs
+.idea
+
+# Ignore build output folders
+bin
+obj

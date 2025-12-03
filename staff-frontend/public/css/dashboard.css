@@ -1,0 +1,124 @@
+﻿/* Dark Theme Base */
+body {
+    background: #0b1220;
+    color: #e6eef8;
+    font-family: system-ui, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    background: #0d1724 !important;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.brand-icon {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-right: 10px;
+}
+
+/* Metrics */
+.metric-card {
+    background: #0f1724;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: 0.2s;
+}
+
+    .metric-card:hover {
+        transform: translateY(-3px);
+        background: #131c2e;
+    }
+
+.metric-label {
+    color: #98a6bb;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.metric-border-blue {
+    border-left: 4px solid #3b82f6;
+}
+
+.metric-border-gold {
+    border-left: 4px solid #f59e0b;
+}
+
+.metric-border-teal {
+    border-left: 4px solid #14b8a6;
+}
+
+.metric-border-green {
+    border-left: 4px solid #10b981;
+}
+
+/* Card & Table */
+.card {
+    background: #0f1724;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+}
+
+.card-header {
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 1rem 1.5rem;
+}
+
+.table {
+    color: #e6eef8;
+    margin: 0;
+}
+
+    .table thead th {
+        background: rgba(255,255,255,0.02);
+        color: #98a6bb;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem;
+    }
+
+    .table tbody td {
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding: 1rem;
+    }
+
+.table-hover tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+/* Forms */
+.form-control, .form-select {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+    .form-control:focus, .form-select:focus {
+        background: rgba(255,255,255,0.05);
+        color: #fff;
+        border-color: #3b82f6;
+        box-shadow: none;
+    }
+
+/* Modal */
+.modal-content {
+    background: #131c2e;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal-header, .modal-footer {
+    border-color: rgba(255,255,255,0.05);
+}

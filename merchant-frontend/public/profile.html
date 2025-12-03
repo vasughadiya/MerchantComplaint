@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merchant Profile - Merchant Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/merchant-navbar.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+        }
+        .main-content {
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar will be automatically injected here by merchant-navbar.js -->
+
+    <div class="container main-content">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Page Header -->
+                <div class="mb-4">
+                    <h3 class="mb-1">
+                        <i class="bi bi-person-circle me-2"></i>
+                        Merchant Profile
+                    </h3>
+                    <p class="text-muted mb-0">Manage your merchant information and business details</p>
+                </div>
+
+                <!-- Main Profile Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0">
+                                    <i class="bi bi-building me-2"></i>
+                                    Profile Information
+                                </h5>
+                                <small class="text-muted">Complete your profile for better service experience</small>
+                            </div>
+                            <div class="badge bg-info">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Required for complaints
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- Status Messages -->
+                        <div id="profileError" class="alert alert-danger d-none">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            <span id="errorText"></span>
+                        </div>
+                        
+                        <div id="profileSuccess" class="alert alert-success d-none">
+                            <i class="bi bi-check-circle me-2"></i>
+                            <span id="successText"></span>
+                        </div>
+
+                        <form id="profileForm">
+                            <!-- Basic Information Section -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3">
+                                    <i class="bi bi-person me-2"></i>Basic Information
+                                </h6>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" for="merchantName">
+                                            Merchant Name <span class="text-danger">*</span>
+                                        </label>
+                                        <input id="merchantName" name="merchantName" class="form-control" 
+                                               required placeholder="Enter your merchant display name" />
+                                        <div class="form-text">This name will appear on all your complaints and communications</div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" for="contactNumber">Contact Number</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-phone"></i>
+                                            </span>
+                                            <input id="contactNumber" name="contactNumber" class="form-control" readonly />
+                                        </div>
+                                        <div class="form-text">Your registered contact number (cannot be changed)</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="email">Email Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-envelope"></i>
+                                        </span>
+                                        <input id="email" name="email" type="email" class="form-control" 
+                                               placeholder="your@email.com" />
+                                    </div>
+                                    <div class="form-text">Optional: Used for important notifications and updates</div>
+                                </div>
+                            </div>
+
+                            <!-- Business Information Section -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3">
+                                    <i class="bi bi-building me-2"></i>Business Information
+                                </h6>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" for="businessName">Business Name</label>
+                                        <input id="businessName" name="businessName" class="form-control" 
+                                               placeholder="Enter your registered business name" />
+                                        <div class="form-text">Official business or company name</div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label" for="businessType">Business Type</label>
+                                        <select id="businessType" name="businessType" class="form-select">
+                                            <option value="">Select business type</option>
+                                            <option value="Retail">Retail</option>
+                                            <option value="Restaurant">Restaurant</option>
+                                            <option value="E-commerce">E-commerce</option>
+                                            <option value="Service Provider">Service Provider</option>
+                                            <option value="Healthcare">Healthcare</option>
+                                            <option value="Education">Education</option>
+                                            <option value="Technology">Technology</option>
+                                            <option value="Manufacturing">Manufacturing</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <div class="form-text">Category that best describes your business</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="businessAddress">Business Address</label>
+                                    <textarea id="businessAddress" name="businessAddress" class="form-control" 
+                                              rows="3" placeholder="Enter your complete business address"></textarea>
+                                    <div class="form-text">Complete address including city, state, and postal code</div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex gap-3 justify-content-end pt-3 border-top">
+                                <a href="dashboard.html" class="btn btn-outline-light">
+                                    <i class="bi bi-x-lg me-2"></i>Cancel
+                                </a>
+                                <button id="saveBtn" type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-lg me-2"></i>Save Profile
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Help Section -->
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-4">
+                                <i class="bi bi-shield-check fs-1 text-success"></i>
+                                <h6 class="mt-2">Secure Information</h6>
+                                <p class="small text-muted">Your profile data is encrypted and securely stored</p>
+                            </div>
+                            <div class="col-md-4">
+                                <i class="bi bi-pencil-square fs-1 text-info"></i>
+                                <h6 class="mt-2">Easy Updates</h6>
+                                <p class="small text-muted">Update your information anytime as your business grows</p>
+                            </div>
+                            <div class="col-md-4">
+                                <i class="bi bi-lightning-charge fs-1 text-warning"></i>
+                                <h6 class="mt-2">Quick Forms</h6>
+                                <p class="small text-muted">Pre-filled forms save time when creating complaints</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Completion Status -->
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h6 class="mb-1">Profile Completion</h6>
+                                <small class="text-muted">Complete your profile to unlock all features</small>
+                            </div>
+                            <div class="text-end">
+                                <div class="fs-4 fw-bold" id="completionPercentage">0%</div>
+                                <div class="progress" style="width: 120px; height: 6px;">
+                                    <div id="completionBar" class="progress-bar bg-success" role="progressbar" 
+                                         style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/merchant-navbar.js"></script>
+    <script>
+        // Auto-detect API base URL based on environment
+        function getApiBaseUrl() {
+            if (window.location.port === '8880' || window.location.port === '8881') {
+                return window.location.origin;
+            }
+            return window.API_BASE_URL || 'http://localhost:5000';
+        }
+        
+        const API_BASE = getApiBaseUrl();
+        const token = localStorage.getItem('jwtToken');
+        
+        if (!token) { 
+            window.location.href = 'login.html'; 
+        }
+
+        // DOM Elements
+        const merchantName = document.getElementById('merchantName');
+        const contactNumber = document.getElementById('contactNumber');
+        const email = document.getElementById('email');
+        const businessName = document.getElementById('businessName');
+        const businessType = document.getElementById('businessType');
+        const businessAddress = document.getElementById('businessAddress');
+        const profileForm = document.getElementById('profileForm');
+        const saveBtn = document.getElementById('saveBtn');
+        const profileError = document.getElementById('profileError');
+        const profileSuccess = document.getElementById('profileSuccess');
+        const completionPercentage = document.getElementById('completionPercentage');
+        const completionBar = document.getElementById('completionBar');
+
+        // Message functions
+        function showError(msg) { 
+            document.getElementById('errorText').textContent = msg;
+            profileError.classList.remove('d-none');
+            profileSuccess.classList.add('d-none'); 
+            // Scroll to top to show error
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function showSuccess(msg) { 
+            document.getElementById('successText').textContent = msg;
+            profileSuccess.classList.remove('d-none'); 
+            profileError.classList.add('d-none'); 
+            // Scroll to top to show success
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function clearMessages() { 
+            profileError.classList.add('d-none'); 
+            profileSuccess.classList.add('d-none'); 
+        }
+
+        // Load merchant profile
+        async function loadProfile() {
+            try {
+                console.log('Loading merchant profile...');
+                const res = await fetch(`${API_BASE}/api/complaints/merchant/me`, { 
+                    headers: { Authorization: `Bearer ${token}` } 
+                });
+                
+                console.log('Profile response status:', res.status);
+                
+                if (!res.ok) {
+                    if (res.status === 404) {
+                        console.log('Merchant profile not found - this is expected for new merchants');
+                        // Set default values for new merchants
+                        setDefaultValues();
+                        return;
+                    } else if (res.status === 401) {
+                        console.error('Unauthorized access - redirecting to login');
+                        localStorage.removeItem('jwtToken');
+                        window.location.href = 'login.html';
+                        return;
+                    } else if (res.status === 403) {
+                        console.error('Account deactivated - redirecting');
+                        window.location.href = 'account-deactivated.html';
+                        return;
+                    } else {
+                        const errorText = await res.text();
+                        throw new Error(`HTTP ${res.status}: ${errorText}`);
+                    }
+                }
+                
+                const data = await res.json();
+                console.log('Loaded profile data:', data);
+                
+                merchantName.value = data.merchantName || '';
+                contactNumber.value = data.contactNumber || '';
+                email.value = data.email || '';
+                businessName.value = data.businessName || '';
+                businessType.value = data.businessType || '';
+                businessAddress.value = data.businessAddress || '';
+                
+                updateCompletionStatus();
+                
+            } catch(err) { 
+                console.error('Error loading profile:', err); 
+                showError('Could not load existing profile data: ' + err.message);
+            }
+        }
+
+        function setDefaultValues() {
+            merchantName.value = '';
+            contactNumber.value = '';
+            email.value = '';
+            businessName.value = '';
+            businessType.value = '';
+            businessAddress.value = '';
+            updateCompletionStatus();
+        }
+
+        // Calculate profile completion
+        function updateCompletionStatus() {
+            const fields = [
+                merchantName.value.trim(),
+                email.value.trim(),
+                businessName.value.trim(),
+                businessType.value.trim(),
+                businessAddress.value.trim()
+            ];
+            
+            const completed = fields.filter(field => field !== '').length;
+            const percentage = Math.round((completed / fields.length) * 100);
+            
+            completionPercentage.textContent = `${percentage}%`;
+            completionBar.style.width = `${percentage}%`;
+            
+            // Update progress bar color based on completion
+            completionBar.className = 'progress-bar';
+            if (percentage <= 30) {
+                completionBar.classList.add('bg-danger');
+            } else if (percentage <= 70) {
+                completionBar.classList.add('bg-warning');
+            } else {
+                completionBar.classList.add('bg-success');
+            }
+        }
+
+        // Form submission
+        profileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearMessages();
+            
+            // Validation
+            if (!merchantName.value.trim()) {
+                showError('Merchant name is required');
+                merchantName.focus();
+                return;
+            }
+
+            if (email.value.trim() && !isValidEmail(email.value.trim())) {
+                showError('Please enter a valid email address');
+                email.focus();
+                return;
+            }
+
+            const originalText = saveBtn.innerHTML;
+            saveBtn.disabled = true; 
+            saveBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Saving...';
+            
+            const payload = {
+                merchantName: merchantName.value.trim(),
+                email: email.value.trim() || null,
+                businessName: businessName.value.trim() || null,
+                businessType: businessType.value.trim() || null,
+                businessAddress: businessAddress.value.trim() || null
+            };
+
+            try {
+                console.log('Saving profile with data:', payload);
+                const res = await fetch(`${API_BASE}/api/complaints/merchant/me`, {
+                    method: 'PUT', 
+                    headers: { 
+                        'Content-Type': 'application/json', 
+                        Authorization: `Bearer ${token}` 
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                console.log('Save response status:', res.status);
+                
+                if (!res.ok) { 
+                    const errorText = await res.text(); 
+                    console.error('Save error response:', errorText);
+                    
+                    if (res.status === 403) {
+                        window.location.href = 'account-deactivated.html';
+                        return;
+                    }
+                    
+                    throw new Error(errorText || `HTTP ${res.status}: Failed to save profile`); 
+                }
+                
+                const result = await res.json();
+                console.log('Profile saved successfully:', result);
+                showSuccess('Profile saved successfully! You can now create complaints with pre-filled information.');
+                
+                updateCompletionStatus();
+                
+                // Optional: Redirect to dashboard after a delay
+                setTimeout(() => {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const redirectTo = urlParams.get('redirect') || 'dashboard.html';
+                    window.location.href = redirectTo;
+                }, 2000);
+                
+            } catch(err) { 
+                console.error('Error saving profile:', err); 
+                showError(err.message || 'Failed to save profile'); 
+            } finally { 
+                saveBtn.disabled = false; 
+                saveBtn.innerHTML = originalText; 
+            }
+        });
+
+        // Utility functions
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Auto-update completion status as user types
+        [merchantName, email, businessName, businessType, businessAddress].forEach(field => {
+            field.addEventListener('input', updateCompletionStatus);
+            field.addEventListener('change', updateCompletionStatus);
+        });
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-bg-${type} border-0 show`;
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-${getToastIcon(type)} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.remove();
+                }
+            }, 5000);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'danger': return 'exclamation-triangle';
+                case 'warning': return 'exclamation-triangle';
+                case 'info': return 'info-circle';
+                default: return 'info-circle';
+            }
+        }
+
+        // Load profile on page load
+        window.addEventListener('load', loadProfile);
+
+        // Warn before leaving if form has changes
+        let formChanged = false;
+        profileForm.addEventListener('input', () => formChanged = true);
+        
+        window.addEventListener('beforeunload', (e) => {
+            if (formChanged) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        profileForm.addEventListener('submit', () => formChanged = false);
+    </script>
+</body>
+</html>

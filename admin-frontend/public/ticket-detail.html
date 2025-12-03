@@ -1,0 +1,551 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ticket Details - Admin Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-navbar.css">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        /* Chat Styles */
+        .chat-section {
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.6);
+            overflow: hidden;
+        }
+        .chat-header {
+            background: #2563eb;
+            color: white;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-body {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+        }
+        .chat-message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-message.own {
+            align-items: flex-end;
+        }
+        .message-bubble {
+            max-width: 75%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            word-wrap: break-word;
+        }
+        .message-bubble.own {
+            background: #2563eb;
+            color: white;
+        }
+        .message-bubble.other {
+            background: rgba(255,255,255,0.1);
+            color: #e6eef8;
+        }
+        .message-time {
+            font-size: 11px;
+            color: #98a6bb;
+            margin-top: 4px;
+        }
+        .message-sender {
+            font-size: 11px;
+            color: #98a6bb;
+            margin-bottom: 4px;
+        }
+        .chat-footer {
+            padding: 15px;
+            background: rgba(30, 41, 59, 0.6);
+            border-top: 1px solid rgba(71, 85, 105, 0.3);
+            display: flex;
+            gap: 8px;
+        }
+        .chat-input {
+            flex: 1;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            background: rgba(30, 41, 59, 0.8);
+            color: #e6eef8;
+            border-radius: 6px;
+            padding: 8px 12px;
+            resize: none;
+            max-height: 80px;
+        }
+        .chat-send-btn {
+            padding: 8px 16px;
+        }
+        .chat-badge {
+            background: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar will be automatically injected here by admin-navbar.js -->
+
+    <div class="container-fluid px-4 main-content">
+        <div id="details-container">
+            <p id="loading-message">Loading ticket details...</p>
+
+            <div id="ticket-content" class="d-none">
+                <h2 id="ticketId" class="text-white mb-4"></h2>
+                <hr style="border-color: rgba(71, 85, 105, 0.3);">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-12 mb-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4>Description</h4>
+                                        <p id="description"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chat Section -->
+                            <div class="col-12 mb-4">
+                                <div class="chat-section">
+                                    <div class="chat-header">
+                                        <h6 class="mb-0">
+                                            <i class="bi bi-chat-dots me-2"></i>
+                                            Chat with Merchant
+                                            <span id="chatBadge" class="chat-badge d-none">0</span>
+                                        </h6>
+                                        <small>Real-time communication</small>
+                                    </div>
+                                    <div class="chat-body" id="chatMessages">
+                                        <div class="text-center text-muted mt-4">
+                                            <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                                            <p>No messages yet. Start a conversation with the merchant.</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-footer">
+                                        <textarea id="chatInput" class="chat-input" placeholder="Type your message..." rows="1"></textarea>
+                                        <button id="chatSendBtn" class="btn btn-primary chat-send-btn">
+                                            <i class="bi bi-send"></i> Send
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4>History</h4>
+                                        <ul class="list-group" id="history-list"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Ticket Details</h5>
+                                <p class="mb-1"><strong>Status:</strong> <span id="status" class="badge bg-primary"></span></p>
+                                <p class="mb-1"><strong>Priority:</strong> <span id="priority"></span></p>
+                                <p class="mb-1"><strong>Raised:</strong> <span id="dateRaised"></span></p>
+                                <p class="mb-1"><strong>Merchant:</strong> <span id="merchantName"></span></p>
+                                <p class="mb-1"><strong>Contact:</strong> <span id="merchantContact"></span></p>
+                                <p class="mb-0"><strong>Assigned To:</strong> <span id="assignedTo"></span></p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Admin Actions</h5>
+                                <div id="update-status-form" class="mb-4">
+                                    <label for="newStatus" class="form-label">Update Status</label>
+                                    <select id="newStatus" class="form-select"></select>
+                                    <label for="internalNotes" class="form-label mt-2">Internal Notes</label>
+                                    <textarea id="internalNotes" class="form-control" rows="2"></textarea>
+                                    <button id="updateStatusBtn" class="btn btn-success w-100 mt-2">Update Status</button>
+                                </div>
+                                <hr>
+                                <div id="assign-ticket-form" class="mt-3">
+                                    <label for="agentSelect" class="form-label">Assign Ticket</label>
+                                    <select id="agentSelect" class="form-select"></select>
+                                    <button id="assignBtn" class="btn btn-info w-100 mt-2">Assign</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin-navbar.js"></script>
+    <script>
+        // Auto-detect API base URL based on environment
+        function getApiBaseUrl() {
+            if (window.location.port === '8880' || window.location.port === '8881') {
+                return window.location.origin;
+            }
+            return window.API_BASE_URL || 'http://localhost:5000';
+        }
+        
+        const API_BASE_URL = getApiBaseUrl();
+        const token = localStorage.getItem('adminJwtToken');
+        let complaintId;
+        let chatPollHandle = null;
+
+        // --- Element References ---
+        const loadingMessage = document.getElementById('loading-message');
+        const ticketContent = document.getElementById('ticket-content');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const updateStatusBtn = document.getElementById('updateStatusBtn');
+        const assignBtn = document.getElementById('assignBtn');
+        const agentSelect = document.getElementById('agentSelect');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        const chatInput = document.getElementById('chatInput');
+
+        window.onload = () => {
+            if (!token) { window.location.href = 'index.html'; return; }
+
+            const params = new URLSearchParams(window.location.search);
+            complaintId = params.get('id');
+
+            if (!complaintId) { loadingMessage.textContent = 'Error: No ticket ID provided.'; return; }
+
+            fetchTicketDetails();
+            populateAgents();
+            initializeChat();
+        };
+
+        window.onbeforeunload = () => {
+            if (chatPollHandle) clearInterval(chatPollHandle);
+        };
+
+        function initializeChat() {
+            // Load initial chat messages
+            loadChatMessages();
+            
+            // Start polling for new messages
+            chatPollHandle = setInterval(loadChatMessages, 5000);
+
+            // Send message event
+            chatSendBtn.addEventListener('click', sendChatMessage);
+            chatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendChatMessage();
+                }
+            });
+
+            // Auto-resize chat input
+            chatInput.addEventListener('input', () => {
+                chatInput.style.height = 'auto';
+                chatInput.style.height = Math.min(chatInput.scrollHeight, 80) + 'px';
+            });
+
+            // Check for unread messages periodically
+            setInterval(checkUnreadMessages, 30000);
+        }
+
+        async function loadChatMessages() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/chat/${complaintId}/messages`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                
+                if (!res.ok) throw new Error('Failed to load messages');
+                
+                const messages = await res.json();
+                renderChatMessages(messages);
+                
+                // Mark messages as read
+                await markChatMessagesRead();
+                updateChatBadge(0);
+                
+            } catch (error) {
+                console.error('Error loading chat messages:', error);
+            }
+        }
+
+        function renderChatMessages(messages) {
+            const chatBody = document.getElementById('chatMessages');
+            const currentUserId = getCurrentUserId();
+            
+            if (!messages || messages.length === 0) {
+                chatBody.innerHTML = `
+                    <div class="text-center text-muted mt-4">
+                        <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                        <p>No messages yet. Start a conversation with the merchant.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            chatBody.innerHTML = '';
+            messages.forEach(message => {
+                const isOwn = message.senderId === currentUserId && (message.senderType === 'Admin' || message.senderType === 'Agent');
+                const messageEl = createChatMessageElement(message, isOwn);
+                chatBody.appendChild(messageEl);
+            });
+
+            // Scroll to bottom
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function createChatMessageElement(message, isOwn) {
+            const messageEl = document.createElement('div');
+            messageEl.className = `chat-message ${isOwn ? 'own' : ''}`;
+            
+            const time = new Date(message.createdAt).toLocaleTimeString([], { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            messageEl.innerHTML = `
+                ${!isOwn ? `<div class="message-sender">${escapeHtml(message.senderName)}</div>` : ''}
+                <div class="message-bubble ${isOwn ? 'own' : 'other'}">
+                    ${escapeHtml(message.message)}
+                </div>
+                <div class="message-time">${time}</div>
+            `;
+
+            return messageEl;
+        }
+
+        async function sendChatMessage() {
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+
+            chatSendBtn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/chat/send`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        complaintId: complaintId,
+                        message: message
+                    })
+                });
+
+                if (!res.ok) throw new Error('Failed to send message');
+
+                chatInput.value = '';
+                chatInput.style.height = 'auto';
+                
+                // Reload messages
+                await loadChatMessages();
+
+            } catch (error) {
+                console.error('Error sending message:', error);
+                alert('Failed to send message. Please try again.');
+            } finally {
+                chatSendBtn.disabled = false;
+            }
+        }
+
+        async function markChatMessagesRead() {
+            try {
+                await fetch(`${API_BASE_URL}/api/chat/${complaintId}/mark-read`, {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+            } catch (error) {
+                console.error('Error marking messages as read:', error);
+            }
+        }
+
+        async function checkUnreadMessages() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/chat/${complaintId}/unread-count`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    updateChatBadge(data.unreadCount || 0);
+                }
+            } catch (error) {
+                console.error('Error checking unread messages:', error);
+            }
+        }
+
+        function updateChatBadge(count) {
+            const badge = document.getElementById('chatBadge');
+            if (count > 0) {
+                badge.textContent = count > 99 ? '99+' : count;
+                badge.classList.remove('d-none');
+            } else {
+                badge.classList.add('d-none');
+            }
+        }
+
+        function getCurrentUserId() {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                return parseInt(payload.id || payload.sub || payload.nameid);
+            } catch {
+                return null;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // --- Existing functions ---
+        async function fetchTicketDetails() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/admin/tickets/${complaintId}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    renderDetails(await response.json());
+                } else { throw new Error('Failed to fetch details'); }
+            } catch (error) {
+                loadingMessage.innerHTML = `<div class="alert alert-danger">Could not load details.</div>`;
+            }
+        }
+
+        function renderDetails(ticket) {
+            loadingMessage.classList.add('d-none');
+            ticketContent.classList.remove('d-none');
+            document.getElementById('ticketId').textContent = `Ticket: ${ticket.ticketId}`;
+            document.getElementById('description').textContent = ticket.shortDescription;
+            document.getElementById('status').textContent = ticket.status;
+            document.getElementById('priority').textContent = ticket.priority;
+            document.getElementById('dateRaised').textContent = new Date(ticket.createdAt).toLocaleString();
+            document.getElementById('merchantName').textContent = ticket.merchantName;
+            document.getElementById('merchantContact').textContent = ticket.merchantContactNumber;
+            document.getElementById('assignedTo').textContent = ticket.assignedToUserName || 'Unassigned';
+
+            const statusSelect = document.getElementById('newStatus');
+            statusSelect.innerHTML = '<option value="Open">Open</option><option value="In-Progress">In-Progress</option><option value="Resolved">Resolved</option><option value="Closed">Closed</option>';
+            statusSelect.value = ticket.status;
+
+            const historyList = document.getElementById('history-list');
+            historyList.innerHTML = '';
+            ticket.history.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item';
+                li.innerHTML = `<strong>${item.status}</strong> - ${new Date(item.createdAt).toLocaleString()}<p class="mb-0 text-muted">${item.notes || ''}</p>`;
+                historyList.appendChild(li);
+            });
+        }
+
+        updateStatusBtn.addEventListener('click', async () => {
+            const newStatus = document.getElementById('newStatus').value;
+            const internalNotes = document.getElementById('internalNotes').value;
+            updateStatusBtn.disabled = true;
+            updateStatusBtn.textContent = 'Updating...';
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/admin/tickets/${complaintId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ newStatus, internalNotes })
+                });
+                if (response.ok) {
+                    alert('Status updated!');
+                    fetchTicketDetails();
+                } else { throw new Error('Failed to update status.'); }
+            } catch (error) {
+                alert('An error occurred.');
+            } finally {
+                updateStatusBtn.disabled = false;
+                updateStatusBtn.textContent = 'Update Status';
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            if (chatPollHandle) clearInterval(chatPollHandle);
+            localStorage.removeItem('adminJwtToken');
+            window.location.href = 'index.html';
+        });
+
+        async function populateAgents() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/admin/users/support-agents`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) throw new Error('Failed to load agents.');
+
+                const agents = await response.json();
+                agentSelect.innerHTML = '<option value="">-- Select an Agent --</option>';
+                agents.forEach(agent => {
+                    const option = document.createElement('option');
+                    option.value = agent.id;
+                    option.textContent = agent.fullName;
+                    agentSelect.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error:', error);
+                agentSelect.innerHTML = '<option value="">Could not load agents</option>';
+            }
+        }
+
+        assignBtn.addEventListener('click', async () => {
+            const assignToUserId = agentSelect.value;
+            if (!assignToUserId) { return alert('Please select an agent to assign.'); }
+
+            assignBtn.disabled = true;
+            assignBtn.textContent = 'Assigning...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/admin/tickets/${complaintId}/assign`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ assignToUserId: parseInt(assignToUserId) })
+                });
+
+                if (response.ok) {
+                    alert('Ticket assigned successfully!');
+                    fetchTicketDetails();
+                } else {
+                    throw new Error('Failed to assign ticket.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred while assigning the ticket.');
+            } finally {
+                assignBtn.disabled = false;
+                assignBtn.textContent = 'Assign';
+            }
+        });
+    </script>
+</body>
+</html>

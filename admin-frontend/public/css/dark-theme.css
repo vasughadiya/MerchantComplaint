@@ -1,0 +1,165 @@
+/* Shared dark theme overrides with !important to prevent bootstrap overrides */
+:root{
+  --bg: #0b1220;
+  --panel: #0d1724;
+  --card: #0f1724;
+  --text: #e6eef8;
+  --muted: #98a6bb;
+  --accent: #2f6df6;
+  --border: rgba(255,255,255,0.04);
+  --input-bg: rgba(255,255,255,0.02);
+}
+
+/* Dark Theme Variables */
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #475569;
+    --accent: #3b82f6;
+}
+
+html,body{background:var(--bg) !important; color:var(--text) !important;}
+
+/* Cards and panels */
+.card, .panel, .navbar, .modal-content { background:var(--card) !important; color:var(--text) !important; border-color:var(--border) !important; }
+
+/* Users/Merchants page specific styles */
+.table-responsive {
+    background: var(--bg-card);
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+}
+
+/* Unified table styling for both admin dashboard and merchants management */
+.table thead.table-light th {
+    background: transparent !important;
+    color: var(--muted) !important;
+    border-bottom: 1px solid var(--border) !important;
+    font-weight: 500;
+    font-size: 13px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table tbody td {
+    background: transparent !important;
+    color: var(--text) !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid rgba(255,255,255,0.02) !important;
+    padding: 12px 8px !important;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+.table-hover tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.card-header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color) var(--border-color) var(--bg-secondary);
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--accent);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.spinner-border {
+    color: var(--accent);
+}
+
+.btn-group-sm .btn {
+    margin-right: 2px;
+}
+
+/* Badge styling to match admin dashboard */
+.badge {
+    font-size: 12px !important;
+    padding: 6px 8px !important;
+    font-weight: 500 !important;
+}
+
+.badge.bg-success {
+    background-color: #10b981 !important;
+}
+
+.badge.bg-danger {
+    background-color: #ef4444 !important;
+}
+
+.badge.bg-primary {
+    background-color: var(--accent) !important;
+}
+
+/* Forms and inputs - force readable colors depending on background */
+.form-control, .form-select, input, textarea, select { background:var(--input-bg) !important; color:var(--text) !important; border:1px solid var(--border) !important; }
+
+/* If any element uses a light background (bootstrap .bg-light or .bg-white), force dark text */
+.bg-light, .bg-white, .card.bg-light, .card.bg-white, .form-control.bg-white { color:#000000 !important; }
+
+/* Labels and helper text */
+.form-label, label, .muted, .small-muted, .text-muted { color:var(--muted) !important; }
+
+/* Links and accents */
+a, a:link, a:visited { color: var(--accent) !important; }
+
+/* Buttons */
+.btn, .dropdown-menu, .toast-body { color:var(--text) !important; }
+.btn-primary { background: var(--accent) !important; border-color: var(--accent) !important; }
+.btn-outline-light { color: var(--text) !important; border-color: rgba(255,255,255,0.08) !important; }
+
+/* Table */
+.table thead th { color:var(--muted) !important; background:transparent !important; }
+.table tbody td { color:var(--text) !important; }
+
+/* Badges */
+.badge { color: #fff !important; }
+.badge.bg-light { color:#000 !important; }
+
+/* Lists */
+.list-group-item { background: transparent !important; color: var(--text) !important; border-color: rgba(255,255,255,0.02) !important; }
+
+/* Modal close button */
+.btn-close { filter: invert(1) brightness(1.2) !important; }
+
+/* Debug pre */
+pre, code { color: var(--text) !important; background: rgba(255,255,255,0.02) !important; }
+
+/* Ensure placeholders are readable */
+::placeholder { color: rgba(230,238,248,0.5) !important; }
+
+/* Force strong contrast when element background is light (helper) */
+.inline-light, .force-light-text { color: #000000 !important; }
+
+/* Ensure nav links readable */
+.navbar .navbar-brand, .navbar .nav-link { color: var(--text) !important; }
+
+/* Misc */
+.badge-category, .badge-priority { color: #fff !important; }
+
+/* High specificity rules to beat Bootstrap selectors */
+body .form-control, body .form-select, body input, body textarea, body select { color:var(--text) !important; }
+
+/* Last resort: prevent inherited white-on-white or black-on-black by forcing contrast utility */
+.bg-white * { color: #000 !important; }
+.bg-dark * { color: #fff !important; }
+
+/* End of dark-theme overrides */

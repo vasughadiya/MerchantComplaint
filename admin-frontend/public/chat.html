@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Chat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <style>
+        :root {
+            --bg:#0b1220; 
+            --card:#0f1724; 
+            --input-bg: rgba(255,255,255,0.02); 
+            --text:#e6eef8; 
+            --muted:#98a6bb; 
+            --border:rgba(255,255,255,0.04);
+        }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            overflow: hidden;
+        }
+        
+        /* Chat popup styles */
+        .chat-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .chat-popup {
+            width: 90%;
+            max-width: 500px;
+            height: 70vh;
+            max-height: 600px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: #dc3545;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        
+        .chat-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-message.own {
+            align-items: flex-end;
+        }
+        
+        .message-bubble {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            word-wrap: break-word;
+        }
+        
+        .message-bubble.own {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .message-bubble.other {
+            background: rgba(255,255,255,0.1);
+            color: var(--text);
+        }
+        
+        .message-time {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+        
+        .message-sender {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .chat-footer {
+            padding: 15px 20px;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        
+        .chat-input {
+            flex: 1;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text);
+            border-radius: 25px;
+            padding: 10px 15px;
+            resize: none;
+            max-height: 100px;
+        }
+        
+        .chat-send-btn {
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #dc3545;
+            border: none;
+        }
+        
+        .typing-indicator {
+            padding: 10px;
+            font-size: 12px;
+            color: var(--muted);
+            font-style: italic;
+        }
+        
+        .empty-chat {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .chat-popup {
+                width: 95%;
+                height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-overlay">
+        <div class="chat-popup">
+            <div class="chat-header">
+                <div>
+                    <h6 class="mb-0">
+                        <i class="bi bi-headset me-2"></i>
+                        <span id="chatTitle">Support Chat</span>
+                    </h6>
+                    <small id="chatSubtitle" class="opacity-75"></small>
+                </div>
+                <button id="chatCloseBtn" class="btn btn-sm btn-light">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            
+            <div class="chat-body" id="chatMessages">
+                <div class="empty-chat">
+                    <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                    <p class="mt-2">No messages yet</p>
+                </div>
+            </div>
+            
+            <div class="chat-footer">
+                <textarea 
+                    id="chatInput" 
+                    class="chat-input" 
+                    placeholder="Type your message to merchant..." 
+                    rows="1"></textarea>
+                <button id="chatSendBtn" class="btn chat-send-btn">
+                    <i class="bi bi-send text-white"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-detect API base URL based on environment
+        function getApiBaseUrl() {
+            if (window.location.port === '8880' || window.location.port === '8881') {
+                return window.location.origin;
+            }
+            return window.API_BASE_URL || 'http://localhost:5000';
+        }
+        
+        const API_BASE = getApiBaseUrl();
+        const token = localStorage.getItem('adminJwtToken');
+        let complaintId = null;
+        let chatPollHandle = null;
+
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        complaintId = urlParams.get('complaintId');
+        const ticketId = urlParams.get('ticketId');
+        const merchantName = urlParams.get('merchantName');
+
+        // Close if no authentication
+        if (!token) {
+            window.close();
+        }
+
+        // Initialize chat
+        window.addEventListener('load', () => {
+            if (!complaintId) {
+                alert('Invalid chat session');
+                window.close();
+                return;
+            }
+            
+            initializeChat();
+        });
+
+        function initializeChat() {
+            // Set title
+            document.getElementById('chatTitle').textContent = `Support Chat - ${ticketId || `#${complaintId}`}`;
+            document.getElementById('chatSubtitle').textContent = merchantName ? `With ${merchantName}` : 'Customer support';
+            
+            // Load initial messages
+            loadChatMessages();
+            
+            // Start polling for new messages
+            chatPollHandle = setInterval(loadChatMessages, 3000);
+
+            // Event listeners
+            document.getElementById('chatCloseBtn').addEventListener('click', () => {
+                window.close();
+            });
+
+            document.getElementById('chatSendBtn').addEventListener('click', sendChatMessage);
+            
+            const chatInput = document.getElementById('chatInput');
+            chatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendChatMessage();
+                }
+            });
+
+            // Auto-resize chat input
+            chatInput.addEventListener('input', () => {
+                chatInput.style.height = 'auto';
+                chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + 'px';
+            });
+
+            // Focus input
+            chatInput.focus();
+        }
+
+        async function loadChatMessages() {
+            try {
+                const res = await fetch(`${API_BASE}/api/chat/${complaintId}/messages`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                
+                if (!res.ok) throw new Error('Failed to load messages');
+                
+                const messages = await res.json();
+                renderChatMessages(messages);
+                
+                // Mark messages as read
+                await markChatMessagesRead();
+                
+            } catch (error) {
+                console.error('Error loading chat messages:', error);
+            }
+        }
+
+        function renderChatMessages(messages) {
+            const chatBody = document.getElementById('chatMessages');
+            const currentUserId = getCurrentUserId();
+            
+            if (!messages || messages.length === 0) {
+                chatBody.innerHTML = `
+                    <div class="empty-chat">
+                        <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                        <p class="mt-2">No messages yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Store scroll position
+            const wasAtBottom = chatBody.scrollHeight - chatBody.clientHeight <= chatBody.scrollTop + 1;
+
+            chatBody.innerHTML = '';
+            messages.forEach(message => {
+                const isOwn = message.senderId === currentUserId && (message.senderType === 'Admin' || message.senderType === 'Agent');
+                const messageEl = createChatMessageElement(message, isOwn);
+                chatBody.appendChild(messageEl);
+            });
+
+            // Scroll to bottom if was at bottom or if first load
+            if (wasAtBottom || messages.length <= 5) {
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+
+        function createChatMessageElement(message, isOwn) {
+            const messageEl = document.createElement('div');
+            messageEl.className = `chat-message ${isOwn ? 'own' : ''}`;
+            
+            const time = new Date(message.createdAt).toLocaleTimeString([], { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            messageEl.innerHTML = `
+                ${!isOwn ? `<div class="message-sender">${escapeHtml(message.senderName)}</div>` : ''}
+                <div class="message-bubble ${isOwn ? 'own' : 'other'}">
+                    ${escapeHtml(message.message)}
+                </div>
+                <div class="message-time">${time}</div>
+            `;
+
+            return messageEl;
+        }
+
+        async function sendChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+
+            const chatSendBtn = document.getElementById('chatSendBtn');
+            chatSendBtn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE}/api/chat/send`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        complaintId: complaintId,
+                        message: message
+                    })
+                });
+
+                if (!res.ok) throw new Error('Failed to send message');
+
+                chatInput.value = '';
+                chatInput.style.height = 'auto';
+                
+                // Reload messages immediately
+                await loadChatMessages();
+
+            } catch (error) {
+                console.error('Error sending message:', error);
+                alert('Failed to send message. Please try again.');
+            } finally {
+                chatSendBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        async function markChatMessagesRead() {
+            try {
+                await fetch(`${API_BASE}/api/chat/${complaintId}/mark-read`, {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+            } catch (error) {
+                console.error('Error marking messages as read:', error);
+            }
+        }
+
+        function getCurrentUserId() {
+            try {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                return parseInt(payload.id || payload.sub || payload.nameid);
+            } catch {
+                return null;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Clean up on close
+        window.addEventListener('beforeunload', () => {
+            if (chatPollHandle) {
+                clearInterval(chatPollHandle);
+            }
+        });
+
+        // Handle escape key to close
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                window.close();
+            }
+        });
+    </script>
+</body>
+</html>

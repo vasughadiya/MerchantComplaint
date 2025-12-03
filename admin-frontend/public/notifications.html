@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications - Admin Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin-navbar.css">
+  <link rel="stylesheet" href="css/admin-dashboard.css">
+  <link rel="stylesheet" href="css/dark-theme.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #e6eef8;
+    }
+    
+    .main-content {
+      padding: 2rem 0;
+    }
+    
+    .page-header {
+      margin-bottom: 2rem;
+    }
+    
+    .page-title {
+      color: #f1f5f9;
+      font-weight: 700;
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .page-subtitle {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .muted{color:#98a6bb}
+    .notif-item.unread{background:rgba(255,255,255,0.02)}
+    .notif-item.chat-message{border-left:3px solid #dc3545}
+    pre.debug { background:#061022; color:#9ee; padding:12px; border-radius:6px; max-height:240px; overflow:auto; }
+    .notification-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 8px;
+    }
+    .notification-icon.chat { background: #dc3545; }
+    .notification-icon.status { background: #10b981; }
+    .notification-icon.default { background: #6b7280; }
+
+    /* Chat popup styles */
+    .chat-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+    }
+    
+    .chat-popup {
+        width: 90%;
+        max-width: 500px;
+        height: 70vh;
+        max-height: 600px;
+        background: #0f1724;
+        border: 1px solid rgba(255,255,255,0.04);
+        border-radius: 12px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    
+    .chat-header {
+        background: #dc3545;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+    
+    .chat-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+        background: rgba(255,255,255,0.02);
+    }
+    
+    .chat-message {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .chat-message.own {
+        align-items: flex-end;
+    }
+    
+    .message-bubble {
+        max-width: 80%;
+        padding: 10px 15px;
+        border-radius: 15px;
+        word-wrap: break-word;
+    }
+    
+    .message-bubble.own {
+        background: #dc3545;
+        color: white;
+    }
+    
+    .message-bubble.other {
+        background: rgba(255,255,255,0.1);
+        color: #e6eef8;
+    }
+    
+    .message-time {
+        font-size: 11px;
+        color: #98a6bb;
+        margin-top: 5px;
+    }
+    
+    .message-sender {
+        font-size: 12px;
+        color: #98a6bb;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+    
+    .chat-footer {
+        padding: 15px 20px;
+        background: #0f1724;
+        border-top: 1px solid rgba(255,255,255,0.04);
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+    
+    .chat-input {
+        flex: 1;
+        border: 1px solid rgba(255,255,255,0.04);
+        background: rgba(255,255,255,0.05);
+        color: #e6eef8;
+        border-radius: 25px;
+        padding: 10px 15px;
+        resize: none;
+        max-height: 100px;
+    }
+    
+    .chat-send-btn {
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #dc3545;
+        border: none;
+    }
+    
+    .empty-chat {
+        text-align: center;
+        color: #98a6bb;
+        margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+        .chat-popup {
+            width: 95% !important;
+            height: 80vh !important;
+        }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar will be automatically injected here by admin-navbar.js -->
+
+  <div class="container-fluid px-4 main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="bi bi-bell me-2"></i>Notifications
+        <small id="countInfo" class="text-muted"></small>
+      </h1>
+      <p class="page-subtitle">Recent notifications for admins</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="muted">All admin notifications</div>
+          <div>
+            <button id="markAllBtn" class="btn btn-sm btn-primary">Mark all as read</button>
+          </div>
+        </div>
+        <div id="notificationsList"></div>
+        <div id="noNotifs" class="text-center muted mt-3 d-none">No notifications</div>
+
+        <hr class="my-3" />
+        <div>
+          <h6 class="text-muted">Debug: Raw response</h6>
+          <div id="rawJsonContainer"><pre id="rawJson" class="debug">(no data)</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Popup Overlay -->
+  <div class="chat-overlay" id="chatOverlay">
+    <div class="chat-popup">
+        <div class="chat-header">
+            <div>
+                <h6 class="mb-0">
+                    <i class="bi bi-headset me-2"></i>
+                    <span id="chatTitle">Support Chat</span>
+                </h6>
+                <small id="chatSubtitle" class="opacity-75"></small>
+            </div>
+            <button id="chatCloseBtn" class="btn btn-sm btn-light">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <div class="chat-body" id="chatMessages">
+            <div class="empty-chat">
+                <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                <p class="mt-2">No messages yet</p>
+            </div>
+        </div>
+        
+        <div class="chat-footer">
+            <textarea 
+                id="chatInput" 
+                class="chat-input" 
+                placeholder="Type your message to merchant..." 
+                rows="1"></textarea>
+            <button id="chatSendBtn" class="btn chat-send-btn">
+                <i class="bi bi-send text-white"></i>
+            </button>
+        </div>
+    </div>
+  </div>
+
+  <!-- Inline modal for viewing/processing status request -->
+  <div class="modal fade" id="notifRequestModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Status Request <small id="nrModalReqId"></small></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <dl class="row">
+            <dt class="col-sm-4">Complaint ID</dt><dd class="col-sm-8" id="nrModalComplaintId"></dd>
+            <dt class="col-sm-4">Requested Status</dt><dd class="col-sm-8" id="nrModalRequestedStatus"></dd>
+            <dt class="col-sm-4">Notes</dt><dd class="col-sm-8" id="nrModalNotesText"></dd>
+            <dt class="col-sm-4">Requested By</dt><dd class="col-sm-8" id="nrModalRequestedBy"></dd>
+            <dt class="col-sm-4">Created At</dt><dd class="col-sm-8" id="nrModalCreatedAt"></dd>
+            <dt class="col-sm-4">Processed</dt><dd class="col-sm-8" id="nrModalProcessed"></dd>
+          </dl>
+
+          <hr />
+          <h6>Process Request</h6>
+          <div class="mb-2">
+            <label class="form-label">Decision</label>
+            <select id="nrProcessDecision" class="form-select">
+              <option value="Approved">Approve</option>
+              <option value="Denied">Deny</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Admin Notes (optional)</label>
+            <textarea id="nrProcessNotes" class="form-control" rows="3"></textarea>
+          </div>
+          <div id="nrProcessError" class="text-danger small d-none"></div>
+        </div>
+        <div class="modal-footer">
+          <button id="nrProcessBtn" class="btn btn-primary">Process</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admin-navbar.js"></script>
+  <script>
+    // Auto-detect API base URL based on environment
+    function getApiBaseUrl() {
+      // Check if we're running through nginx proxy
+      if (window.location.port === '8880' || window.location.port === '8881') {
+        // Running through nginx - API is proxied at /api/
+        return window.location.origin;
+      }
+      // Development mode - direct API access
+      return window.API_BASE_URL || 'http://localhost:5000';
+    }
+    
+    const API_BASE = getApiBaseUrl();
+    const token = localStorage.getItem('adminJwtToken');
+    if (!token) window.location.href = 'index.html';
+
+    const listEl = document.getElementById('notificationsList');
+    const noNotifs = document.getElementById('noNotifs');
+    const markAllBtn = document.getElementById('markAllBtn');
+    const rawJson = document.getElementById('rawJson');
+    const countInfo = document.getElementById('countInfo');
+
+    // Chat elements
+    const chatOverlay = document.getElementById('chatOverlay');
+    const chatCloseBtn = document.getElementById('chatCloseBtn');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatInput = document.getElementById('chatInput');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatTitle = document.getElementById('chatTitle');
+    const chatSubtitle = document.getElementById('chatSubtitle');
+
+    let currentChatComplaintId = null;
+    let chatPollHandle = null;
+
+    const nrModal = new bootstrap.Modal(document.getElementById('notifRequestModal'));
+    let currentNotif = null;
+    let currentReq = null;
+
+    // Chat event listeners
+    chatCloseBtn.addEventListener('click', closeChatPopup);
+    chatSendBtn.addEventListener('click', sendChatMessage);
+    chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendChatMessage();
+        }
+    });
+
+    // Auto-resize chat input
+    chatInput.addEventListener('input', () => {
+        chatInput.style.height = 'auto';
+        chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + 'px';
+    });
+
+    // Close chat on overlay click
+    chatOverlay.addEventListener('click', (e) => {
+        if (e.target === chatOverlay) {
+            closeChatPopup();
+        }
+    });
+
+    // Close chat on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && chatOverlay.style.display === 'flex') {
+            closeChatPopup();
+        }
+    });
+
+    async function fetchNotifs(){
+      try{
+        const res = await fetch(`${API_BASE}/api/notifications`, { headers: { Authorization: `Bearer ${token}` } });
+        const text = await res.text();
+        try{ const parsed = JSON.parse(text); rawJson.textContent = JSON.stringify(parsed, null, 2); countInfo.textContent = `(${Array.isArray(parsed)? parsed.length : 0} items)`; renderNotifs(parsed); }
+        catch(err){ rawJson.textContent = text; countInfo.textContent = '(0 items)'; listEl.innerHTML=''; noNotifs.classList.remove('d-none'); }
+      }catch(e){ console.error(e); rawJson.textContent = 'Fetch error: '+ e.message; }
+    }
+
+    function safeParsePayload(n){
+      if (!n) return null;
+      const raw = n.payload || n.Payload || n.PayloadRaw || '';
+      if (!raw) return null;
+      try{ return (typeof raw === 'string') ? JSON.parse(raw) : raw; }catch{return { text: raw }; }
+    }
+
+    function safePayloadText(n){
+      const obj = safeParsePayload(n);
+      if (!obj) return '';
+      return obj?.message || obj?.body || JSON.stringify(obj);
+    }
+
+    function getNotificationInfo(n) {
+      const payload = safeParsePayload(n);
+      const templateKey = n.templateKey || '';
+      
+      let icon = 'default';
+      let title = 'Notification';
+      let actionUrl = null;
+      let actionText = null;
+
+      if (templateKey === 'new_chat_message') {
+        icon = 'chat';
+        title = 'New Chat Message';
+        if (payload && payload.complaintId) {
+          actionUrl = null; // Will use button instead
+          actionText = 'Open Chat';
+        }
+      } else if (templateKey === 'status_request_processed') {
+        icon = 'status';
+        title = 'Status Request Processed';
+        if (payload && payload.complaintId) {
+          actionUrl = `admin-dashboard.html`;
+          actionText = 'View Dashboard';
+        }
+      } else if (templateKey.includes('status') || templateKey.includes('update')) {
+        icon = 'status';
+        title = 'Status Update';
+        if (payload && payload.complaintId) {
+          actionUrl = `admin-dashboard.html`;
+          actionText = 'View Dashboard';
+        }
+      }
+
+      return { icon, title, actionUrl, actionText, payload };
+    }
+
+    function renderNotifs(items){
+      listEl.innerHTML = '';
+      if (!items || items.length===0){ noNotifs.classList.remove('d-none'); return; }
+      noNotifs.classList.add('d-none');
+      
+      items.forEach(n=>{
+        const payloadObj = safeParsePayload(n);
+        const payloadText = safePayloadText(n);
+        const isPending = ((n.status||'').toUpperCase()==='PENDING');
+        const notifInfo = getNotificationInfo(n);
+        
+        const row = document.createElement('div');
+        row.className = `p-3 mb-2 notif-item ${isPending ? 'unread' : ''}`;
+        
+        // Add special class for chat messages
+        if (notifInfo.icon === 'chat') {
+          row.classList.add('chat-message');
+        }
+
+        // Create icon
+        const iconClass = notifInfo.icon === 'chat' ? 'bi-chat-dots' : 
+                         notifInfo.icon === 'status' ? 'bi-info-circle' : 'bi-bell';
+
+        // build action buttons
+        let actions = `<button class="btn btn-sm btn-outline-light mark-read" data-id="${n.id}">Mark read</button>`;
+        
+        if (notifInfo.icon === 'chat' && payloadObj && payloadObj.complaintId) {
+          // For chat messages, create a button that calls openChatPopup
+          const complaintId = payloadObj.complaintId;
+          const ticketId = payloadObj.ticketId || `#${complaintId}`;
+          const merchantName = payloadObj.merchantName || 'Merchant';
+          actions = `
+            <button class="btn btn-sm btn-primary me-2 chat-open-btn" 
+                    data-complaint-id="${complaintId}"
+                    data-ticket-id="${ticketId}"
+                    data-merchant-name="${merchantName}">${notifInfo.actionText}</button>
+            ${actions}
+          `;
+        } else if (payloadObj && (payloadObj.requestId || payloadObj.request_id || payloadObj.request)){
+          const reqId = payloadObj.requestId || payloadObj.request_id || payloadObj.request;
+          actions = `<button class="btn btn-sm btn-primary me-2 view-request-btn" data-reqid="${encodeURIComponent(reqId)}" data-notifid="${n.id}">View Request</button>` + actions;
+        } else if (notifInfo.actionUrl && notifInfo.actionText) {
+          actions = `
+            <a href="${notifInfo.actionUrl}" class="btn btn-sm btn-primary me-2">${notifInfo.actionText}</a>
+            ${actions}
+          `;
+        }
+
+        // Format message text for chat notifications
+        let displayText = payloadText;
+        if (notifInfo.payload && notifInfo.payload.senderName && notifInfo.payload.message) {
+          displayText = `${notifInfo.payload.senderName}: ${notifInfo.payload.message}`;
+        }
+
+        row.innerHTML = `
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center mb-1">
+                <div class="notification-icon ${notifInfo.icon}">
+                  <i class="${iconClass} text-white"></i>
+                </div>
+                <div style="font-weight:600">${escapeHtml(notifInfo.title)}</div>
+              </div>
+              <div class="muted small">${new Date(n.createdAt).toLocaleString()}</div>
+              <div class="mt-1">${escapeHtml(displayText)}</div>
+              ${notifInfo.payload && notifInfo.payload.ticketId ? 
+                `<div class="small muted mt-1">Ticket: ${escapeHtml(notifInfo.payload.ticketId)}</div>` : ''}
+            </div>
+            <div class="text-end">
+              ${actions}
+            </div>
+          </div>
+        `;
+        
+        listEl.appendChild(row);
+      });
+
+      // handlers
+      document.querySelectorAll('.mark-read').forEach(btn=> btn.addEventListener('click', async (e)=>{
+        const id = e.currentTarget.dataset.id; await markRead(id); await fetchNotifs();
+      }));
+
+      document.querySelectorAll('.view-request-btn').forEach(btn=> btn.addEventListener('click', async (e)=>{
+        const reqId = decodeURIComponent(e.currentTarget.dataset.reqid);
+        const notifId = e.currentTarget.dataset.notifid;
+        await openRequestModalFromNotif(reqId, notifId);
+      }));
+
+      // attach chat button handlers
+      document.querySelectorAll('.chat-open-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const complaintId = btn.dataset.complaintId;
+          const ticketId = btn.dataset.ticketId;
+          const merchantName = btn.dataset.merchantName;
+          openChatPopup(complaintId, ticketId, merchantName);
+        });
+      });
+    }
+
+    // Chat Functions
+    function openChatPopup(complaintId, ticketId, merchantName) {
+        currentChatComplaintId = complaintId;
+        
+        // Set title and subtitle
+        chatTitle.textContent = `Support Chat - ${ticketId || `#${complaintId}`}`;
+        chatSubtitle.textContent = merchantName ? `With ${merchantName}` : 'Customer support';
+        
+        // Show overlay
+        chatOverlay.style.display = 'flex';
+        
+        // Load chat messages
+        loadChatMessages();
+        
+        // Start polling
+        startChatPolling();
+        
+        // Focus input
+        setTimeout(() => chatInput.focus(), 100);
+    }
+
+    function closeChatPopup() {
+        chatOverlay.style.display = 'none';
+        stopChatPolling();
+        currentChatComplaintId = null;
+        
+        // Clear chat
+        chatMessages.innerHTML = `
+            <div class="empty-chat">
+                <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                <p class="mt-2">No messages yet</p>
+            </div>
+        `;
+        chatInput.value = '';
+        chatInput.style.height = 'auto';
+    }
+
+    async function loadChatMessages() {
+        if (!currentChatComplaintId) return;
+        
+        try {
+            const res = await fetch(`${API_BASE}/api/chat/${currentChatComplaintId}/messages`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            
+            if (!res.ok) throw new Error('Failed to load messages');
+            
+            const messages = await res.json();
+            renderChatMessages(messages);
+            
+            // Mark messages as read
+            await markChatMessagesRead();
+            
+        } catch (error) {
+            console.error('Error loading chat messages:', error);
+        }
+    }
+
+    function renderChatMessages(messages) {
+        const currentUserId = getCurrentUserId();
+        
+        if (!messages || messages.length === 0) {
+            chatMessages.innerHTML = `
+                <div class="empty-chat">
+                    <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                    <p class="mt-2">No messages yet</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Store scroll position
+        const wasAtBottom = chatMessages.scrollHeight - chatMessages.clientHeight <= chatMessages.scrollTop + 1;
+
+        chatMessages.innerHTML = '';
+        messages.forEach(message => {
+            const isOwn = message.senderId === currentUserId && (message.senderType === 'Admin' || message.senderType === 'Agent');
+            const messageEl = createChatMessageElement(message, isOwn);
+            chatMessages.appendChild(messageEl);
+        });
+
+        // Scroll to bottom if was at bottom or if first load
+        if (wasAtBottom || messages.length <= 5) {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }
+
+    function createChatMessageElement(message, isOwn) {
+        const messageEl = document.createElement('div');
+        messageEl.className = `chat-message ${isOwn ? 'own' : ''}`;
+        
+        const time = new Date(message.createdAt).toLocaleTimeString([], { 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        });
+
+        messageEl.innerHTML = `
+            ${!isOwn ? `<div class="message-sender">${escapeHtml(message.senderName)}</div>` : ''}
+            <div class="message-bubble ${isOwn ? 'own' : 'other'}">
+                ${escapeHtml(message.message)}
+            </div>
+            <div class="message-time">${time}</div>
+        `;
+
+        return messageEl;
+    }
+
+    async function sendChatMessage() {
+        const message = chatInput.value.trim();
+        
+        if (!message || !currentChatComplaintId) return;
+
+        chatSendBtn.disabled = true;
+
+        try {
+            const res = await fetch(`${API_BASE}/api/chat/send`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    complaintId: currentChatComplaintId,
+                    message: message
+                })
+            });
+
+            if (!res.ok) throw new Error('Failed to send message');
+
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+            
+            // Reload messages immediately
+            await loadChatMessages();
+
+        } catch (error) {
+            console.error('Error sending message:', error);
+            alert('Failed to send message. Please try again.');
+        } finally {
+            chatSendBtn.disabled = false;
+            chatInput.focus();
+        }
+    }
+
+    async function markChatMessagesRead() {
+        if (!currentChatComplaintId) return;
+        
+        try {
+            await fetch(`${API_BASE}/api/chat/${currentChatComplaintId}/mark-read`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            
+            // Refresh notifications to reflect read status immediately
+            await fetchNotifs();
+            
+            console.log('Admin notifications: Chat messages marked as read for complaint:', currentChatComplaintId);
+            
+        } catch (error) {
+            console.error('Error marking messages as read:', error);
+        }
+    }
+
+    function startChatPolling() {
+        if (chatPollHandle) clearInterval(chatPollHandle);
+        chatPollHandle = setInterval(loadChatMessages, 3000);
+    }
+
+    function stopChatPolling() {
+        if (chatPollHandle) {
+            clearInterval(chatPollHandle);
+            chatPollHandle = null;
+        }
+    }
+
+    function getCurrentUserId() {
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return parseInt(payload.id || payload.sub || payload.nameid);
+        } catch {
+            return null;
+        }
+    }
+
+    async function openRequestModalFromNotif(requestId, notifId){
+      try{
+        const res = await fetch(`${API_BASE}/api/admin/status-requests/${requestId}`, { headers:{ Authorization:`Bearer ${token}` } });
+        if (!res.ok) { const t = await res.text(); throw new Error(t || 'Failed to load'); }
+        const it = await res.json();
+        currentNotif = notifId;
+        currentReq = it;
+        document.getElementById('nrModalReqId').textContent = it.id;
+        document.getElementById('nrModalComplaintId').textContent = it.complaintId;
+        document.getElementById('nrModalRequestedStatus').textContent = it.requestedStatus;
+        document.getElementById('nrModalNotesText').textContent = it.notes || '';
+        document.getElementById('nrModalRequestedBy').textContent = it.requestedByUserId;
+        document.getElementById('nrModalCreatedAt').textContent = new Date(it.createdAt).toLocaleString();
+        document.getElementById('nrModalProcessed').textContent = it.processedAt? new Date(it.processedAt).toLocaleString(): 'Pending';
+        document.getElementById('nrProcessNotes').value = '';
+        document.getElementById('nrProcessError').classList.add('d-none');
+        nrModal.show();
+      }catch(err){ console.error(err); alert('Could not open request: ' + (err.message || '')); }
+    }
+
+    document.getElementById('nrProcessBtn').addEventListener('click', async ()=>{
+      if (!currentReq) return;
+      const decision = document.getElementById('nrProcessDecision').value;
+      const adminNotes = document.getElementById('nrProcessNotes').value.trim();
+      const errEl = document.getElementById('nrProcessError'); errEl.classList.add('d-none');
+      const btn = document.getElementById('nrProcessBtn'); btn.disabled = true; btn.textContent = 'Processing...';
+      try{
+        const res = await fetch(`${API_BASE}/api/admin/status-requests/${currentReq.id}/process`, {
+          method: 'POST', headers: { 'Content-Type':'application/json', Authorization:`Bearer ${token}` },
+          body: JSON.stringify({ decision, adminNotes })
+        });
+        if (!res.ok) { const t = await res.text(); throw new Error(t || 'Failed to process'); }
+        // mark original notification read (if any) and refresh
+        if (currentNotif) await markRead(currentNotif);
+        nrModal.hide();
+        await fetchNotifs();
+      }catch(e){ console.error(e); errEl.textContent = e.message || 'Failed to process'; errEl.classList.remove('d-none'); }
+      finally{ btn.disabled = false; btn.textContent = 'Process'; }
+    });
+
+    async function markRead(id){ try{ await fetch(`${API_BASE}/api/notifications/${id}/mark-read`, { method:'POST', headers:{ Authorization:`Bearer ${token}` } }); }catch(e){ console.error('markRead failed', e); } }
+
+    markAllBtn.addEventListener('click', async ()=>{ try{ await fetch(`${API_BASE}/api/notifications/mark-all-read`, { method:'POST', headers:{ Authorization:`Bearer ${token}` } }); fetchNotifs(); }catch(e){ console.error(e); } });
+
+    fetchNotifs(); setInterval(fetchNotifs,20000);
+
+    function escapeHtml(s){ if (!s) return ''; return String(s).replace(/[&<>"'`]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;',"`":'&#96;'})[c]); }
+  </script>
+</body>
+</html>

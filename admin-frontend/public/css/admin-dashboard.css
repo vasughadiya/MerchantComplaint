@@ -1,0 +1,54 @@
+/* Dark theme admin dashboard styles */
+:root{
+    --bg:#0b1220;
+    --panel:#0d1724;
+    --card:#0f1724;
+    --muted:#98a6bb;
+    --text:#e6eef8;
+    --accent:#2f6df6;
+    --border:rgba(255,255,255,0.04);
+    --input-bg: rgba(255,255,255,0.02);
+}
+
+body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial; }
+
+.navbar { background: var(--panel) !important; }
+.navbar .brand-dot { width: 10px; height: 10px; background: #14b8a6; border-radius: 3px; display:inline-block }
+
+/* Metrics */
+#metrics-row .metric-card { border-radius: 8px; color: var(--text); padding: 18px; background: linear-gradient(90deg,#111827,#0b1724)}
+.metric-title { font-size: 13px; opacity: 0.9 }
+.metric-value { font-size: 22px; font-weight: 700 }
+.metric-green { background: linear-gradient(90deg,#10b981,#059669) }
+.metric-blue { background: linear-gradient(90deg,#3b82f6,#6366f1) }
+.metric-gold { background: linear-gradient(90deg,#f59e0b,#b45309) }
+.metric-purple { background: linear-gradient(90deg,#8b5cf6,#6d28d9) }
+.metric-teal { background: linear-gradient(90deg,#14b8a6,#0f766e) }
+
+/* Card and panels */
+.card, .panel { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+
+/* Tables */
+.table thead th { background: transparent; color: var(--muted); border-bottom: 1px solid var(--border); }
+.table tbody td { background: transparent; color: var(--text); vertical-align: middle; border-bottom: 1px solid rgba(255,255,255,0.02); }
+.table .badge { font-size: 12px; padding: 6px 8px }
+
+/* Forms */
+.form-control, .form-select { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); }
+.form-control::placeholder { color: rgba(230,238,248,0.5); }
+
+/* Buttons */
+.btn-primary { background: var(--accent); border-color: var(--accent); }
+.btn-outline-light { color: var(--text); border-color: rgba(255,255,255,0.08); }
+
+/* Modal adjustments */
+.modal-content { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+.modal-header, .modal-body, .modal-footer { color: var(--text); }
+.btn-close { filter: invert(1) brightness(1.2); }
+
+/* Small utilities */
+.muted { color: var(--muted); }
+
+#resultsInfo { font-style: italic; color: var(--muted); }
+
+@media (max-width: 768px) { .metric-value { font-size: 18px } }

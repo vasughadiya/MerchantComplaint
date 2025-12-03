@@ -1,0 +1,142 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend", "backend", "{909296A7-6CBD-4A87-BDE2-3BB0AD4F2BF2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "infra", "infra", "{69A3FD60-E278-48A4-9049-01C69FE7A5D3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MerchantComplaintAPI", "src\MerchantComplaintAPI\MerchantComplaintAPI.csproj", "{BA361A2B-9A53-8C42-281C-905358D2C709}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MerchantComplaint.Application", "src\MerchantComplaint.Application\MerchantComplaint.Application.csproj", "{E5EE2F09-0F8C-94EF-AD30-4C93375FDCAA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MerchantComplaint.Domain", "src\MerchantComplaint.Domain\MerchantComplaint.Domain.csproj", "{C8C40AAA-09B1-AFA9-6B7B-39AB212AC1DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MerchantComplaint.Infrastructure", "src\MerchantComplaint.Infrastructure\MerchantComplaint.Infrastructure.csproj", "{651C295E-84F2-3427-310E-BDF6DBD2F4BE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "nginx", "nginx", "{6A235FBC-4D19-4AA2-BFD9-5E6B44E71414}"
+	ProjectSection(SolutionItems) = preProject
+		nginx.conf = nginx.conf
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		docker-compose.yml = docker-compose.yml
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "staff-frontend", "..\staff-frontend\", "{AA012331-3D9D-63E9-D000-680993CD683D}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_58002"
+		Debug.AspNetCompiler.PhysicalPath = "..\staff-frontend\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_58002\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_58002"
+		Release.AspNetCompiler.PhysicalPath = "..\staff-frontend\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_58002\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "58002"
+		SlnRelativePath = "..\staff-frontend\"
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "admin-frontend", "..\admin-frontend\", "{381202EA-4FC7-996F-93A0-35BD8DADEF77}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_53936"
+		Debug.AspNetCompiler.PhysicalPath = "..\admin-frontend\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_53936\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_53936"
+		Release.AspNetCompiler.PhysicalPath = "..\admin-frontend\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_53936\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "53936"
+		SlnRelativePath = "..\admin-frontend\"
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "merchant-frontend", "..\merchant-frontend\", "{59469A66-A3F0-5C81-C4A9-3ED06FA8CDC6}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_64287"
+		Debug.AspNetCompiler.PhysicalPath = "..\merchant-frontend\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_64287\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_64287"
+		Release.AspNetCompiler.PhysicalPath = "..\merchant-frontend\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_64287\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "64287"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BA361A2B-9A53-8C42-281C-905358D2C709}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BA361A2B-9A53-8C42-281C-905358D2C709}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BA361A2B-9A53-8C42-281C-905358D2C709}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BA361A2B-9A53-8C42-281C-905358D2C709}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E5EE2F09-0F8C-94EF-AD30-4C93375FDCAA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E5EE2F09-0F8C-94EF-AD30-4C93375FDCAA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E5EE2F09-0F8C-94EF-AD30-4C93375FDCAA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E5EE2F09-0F8C-94EF-AD30-4C93375FDCAA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C8C40AAA-09B1-AFA9-6B7B-39AB212AC1DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8C40AAA-09B1-AFA9-6B7B-39AB212AC1DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8C40AAA-09B1-AFA9-6B7B-39AB212AC1DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8C40AAA-09B1-AFA9-6B7B-39AB212AC1DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{651C295E-84F2-3427-310E-BDF6DBD2F4BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{651C295E-84F2-3427-310E-BDF6DBD2F4BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{651C295E-84F2-3427-310E-BDF6DBD2F4BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{651C295E-84F2-3427-310E-BDF6DBD2F4BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA012331-3D9D-63E9-D000-680993CD683D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA012331-3D9D-63E9-D000-680993CD683D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA012331-3D9D-63E9-D000-680993CD683D}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA012331-3D9D-63E9-D000-680993CD683D}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{381202EA-4FC7-996F-93A0-35BD8DADEF77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{381202EA-4FC7-996F-93A0-35BD8DADEF77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{381202EA-4FC7-996F-93A0-35BD8DADEF77}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{381202EA-4FC7-996F-93A0-35BD8DADEF77}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{59469A66-A3F0-5C81-C4A9-3ED06FA8CDC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59469A66-A3F0-5C81-C4A9-3ED06FA8CDC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59469A66-A3F0-5C81-C4A9-3ED06FA8CDC6}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{59469A66-A3F0-5C81-C4A9-3ED06FA8CDC6}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{827E0CD3-B72D-47B6-A68D-7590B98EB39B} = {909296A7-6CBD-4A87-BDE2-3BB0AD4F2BF2}
+		{BA361A2B-9A53-8C42-281C-905358D2C709} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{E5EE2F09-0F8C-94EF-AD30-4C93375FDCAA} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{C8C40AAA-09B1-AFA9-6B7B-39AB212AC1DF} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{651C295E-84F2-3427-310E-BDF6DBD2F4BE} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{6A235FBC-4D19-4AA2-BFD9-5E6B44E71414} = {69A3FD60-E278-48A4-9049-01C69FE7A5D3}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {454E6D14-E08A-436F-9E6F-32F5F3FFCEF3}
+	EndGlobalSection
+EndGlobal

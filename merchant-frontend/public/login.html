@@ -1,0 +1,546 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merchant Login - Merchant Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--panel) 100%);
+        }
+        
+        .login-container {
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .login-card {
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .login-header .brand-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .login-body {
+            padding: 2rem;
+        }
+        
+        .form-floating .form-control {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .form-floating .form-control:focus {
+            background: var(--input-bg);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.2rem rgba(47, 109, 246, 0.25);
+        }
+        
+        .form-floating label {
+            color: var(--muted);
+        }
+        
+        .btn-login {
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            border: none;
+            padding: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(135deg, #6366f1, var(--accent));
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(47, 109, 246, 0.3);
+        }
+        
+        .divider {
+            position: relative;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border);
+        }
+        
+        .divider span {
+            background: var(--card);
+            padding: 0 1rem;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+        
+        .feature-list li i {
+            color: var(--success);
+            margin-right: 0.5rem;
+            width: 16px;
+        }
+        
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: #fecaca;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: #bbf7d0;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="login-container mx-auto">
+                    <div class="login-card card">
+                        <div class="login-header">
+                            <div class="brand-icon">
+                                <i class="bi bi-shop"></i>
+                            </div>
+                            <h4 class="mb-1">Merchant Portal</h4>
+                            <p class="mb-0 opacity-90">Welcome back! Sign in to your account</p>
+                        </div>
+                        
+                        <div class="login-body">
+                            <!-- Error/Success Messages -->
+                            <div id="errorMessage" class="error-message">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                <span id="errorText"></span>
+                            </div>
+                            
+                            <div id="successMessage" class="success-message">
+                                <i class="bi bi-check-circle me-2"></i>
+                                <span id="successText"></span>
+                            </div>
+                            
+                            <!-- Login Form -->
+                            <form id="loginForm">
+                                <div class="form-floating mb-3">
+                                    <input type="tel" class="form-control" id="contactNumber" 
+                                           placeholder="" required 
+                                           pattern="[0-9]{10,15}" title="Please enter a valid contact number">
+                                    <label for="contactNumber">
+                                        <i class="bi bi-phone me-2"></i>Contact Number
+                                    </label>
+                                </div>
+                                
+                                <div class="form-floating mb-4">
+                                    <input type="password" class="form-control" id="otp" 
+                                           placeholder="" required 
+                                           pattern="[0-9]{4,6}" title="Please enter the 4-6 digit OTP">
+                                    <label for="otp">
+                                        <i class="bi bi-shield-lock me-2"></i>OTP
+                                    </label>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                                        <label class="form-check-label small text-muted" for="rememberMe">
+                                            Remember this device
+                                        </label>
+                                    </div>
+                                    <button type="button" id="requestOtpBtn" class="btn btn-link btn-sm p-0">
+                                        Request OTP
+                                    </button>
+                                </div>
+                                
+                                <button type="submit" id="loginBtn" class="btn btn-login btn-primary w-100 mb-3">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                                    Sign In
+                                </button>
+                            </form>
+                            
+                            <div class="divider">
+                                <span>Portal Features</span>
+                            </div>
+                            
+                            <!-- Features List -->
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="bi bi-file-earmark-text"></i>
+                                    Submit & track complaints
+                                </li>
+                                <li>
+                                    <i class="bi bi-chat-dots"></i>
+                                    Real-time chat support
+                                </li>
+                                <li>
+                                    <i class="bi bi-graph-up"></i>
+                                    Analytics dashboard
+                                </li>
+                                <li>
+                                    <i class="bi bi-bell"></i>
+                                    Instant notifications
+                                </li>
+                                <li>
+                                    <i class="bi bi-shield-check"></i>
+                                    Secure & encrypted
+                                </li>
+                            </ul>
+                            
+                            <div class="text-center mt-4">
+                                <small class="text-muted">
+                                    Need help? Contact 
+                                    <a href="mailto:support@merchantportal.com" class="text-decoration-none">
+                                        support@merchantportal.com
+                                    </a>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Info Card -->
+                    <div class="card mt-4">
+                        <div class="card-body text-center py-3">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle me-2"></i>
+                                First time? Contact your account manager to get started
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-detect API base URL
+        function getApiBaseUrl() {
+            if (window.location.port === '8880' || window.location.port === '8881') {
+                return window.location.origin;
+            }
+            return window.API_BASE_URL || 'http://localhost:5000';
+        }
+
+        const API_BASE = getApiBaseUrl();
+        console.log('Login using API_BASE:', API_BASE);
+
+        // Check if already logged in
+        const existingToken = localStorage.getItem('jwtToken');
+        if (existingToken) {
+            console.log('Existing token found, redirecting to dashboard');
+            window.location.href = 'dashboard.html';
+        }
+
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const contactNumberInput = document.getElementById('contactNumber');
+        const otpInput = document.getElementById('otp');
+        const loginBtn = document.getElementById('loginBtn');
+        const requestOtpBtn = document.getElementById('requestOtpBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const errorText = document.getElementById('errorText');
+        const successText = document.getElementById('successText');
+
+        let otpRequested = false;
+        let otpRequestTime = null;
+
+        // Load saved contact number
+        const savedContact = localStorage.getItem('savedContactNumber');
+        if (savedContact) {
+            contactNumberInput.value = savedContact;
+        }
+
+        // Request OTP
+        requestOtpBtn.addEventListener('click', async function() {
+            const contactNumber = contactNumberInput.value.trim();
+            
+            if (!contactNumber) {
+                showError('Please enter your contact number first');
+                contactNumberInput.focus();
+                return;
+            }
+
+            if (!isValidContactNumber(contactNumber)) {
+                showError('Please enter a valid contact number (10-15 digits)');
+                contactNumberInput.focus();
+                return;
+            }
+
+            // Prevent spam requests
+            if (otpRequestTime && (Date.now() - otpRequestTime) < 30000) {
+                showError('Please wait 30 seconds before requesting another OTP');
+                return;
+            }
+
+            const originalText = requestOtpBtn.textContent;
+            requestOtpBtn.disabled = true;
+            requestOtpBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending...';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/request-otp`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ contactNumber })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showSuccess('OTP sent successfully to your mobile number');
+                    otpRequested = true;
+                    otpRequestTime = Date.now();
+                    otpInput.focus();
+                    
+                    // Start countdown
+                    startOtpCountdown();
+                } else {
+                    throw new Error(data.message || 'Failed to send OTP');
+                }
+            } catch (error) {
+                console.error('OTP request error:', error);
+                showError(error.message || 'Failed to send OTP. Please try again.');
+            } finally {
+                requestOtpBtn.disabled = false;
+                requestOtpBtn.innerHTML = originalText;
+            }
+        });
+
+        // Login form submission
+        loginForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const contactNumber = contactNumberInput.value.trim();
+            const otp = otpInput.value.trim();
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            if (!contactNumber || !otp) {
+                showError('Please enter both contact number and OTP');
+                return;
+            }
+
+            if (!isValidContactNumber(contactNumber)) {
+                showError('Please enter a valid contact number (10-15 digits)');
+                contactNumberInput.focus();
+                return;
+            }
+
+            if (!isValidOtp(otp)) {
+                showError('Please enter a valid OTP (4-6 digits)');
+                otpInput.focus();
+                return;
+            }
+
+            const originalText = loginBtn.innerHTML;
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Signing In...';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/verify-otp`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ contactNumber, otp })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Store JWT token
+                    localStorage.setItem('jwtToken', data.token);
+                    
+                    // Save contact number if remember me is checked
+                    if (rememberMe) {
+                        localStorage.setItem('savedContactNumber', contactNumber);
+                    } else {
+                        localStorage.removeItem('savedContactNumber');
+                    }
+
+                    showSuccess('Login successful! Redirecting to dashboard...');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    throw new Error(data.message || 'Invalid OTP or contact number');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showError(error.message || 'Login failed. Please try again.');
+                
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalText;
+            }
+        });
+
+        // Utility functions
+        function isValidContactNumber(number) {
+            return /^[0-9]{10,15}$/.test(number);
+        }
+
+        function isValidOtp(otp) {
+            return /^[0-9]{4,6}$/.test(otp);
+        }
+
+        function showError(message) {
+            hideMessages();
+            errorText.textContent = message;
+            errorMessage.style.display = 'block';
+            setTimeout(hideMessages, 5000);
+        }
+
+        function showSuccess(message) {
+            hideMessages();
+            successText.textContent = message;
+            successMessage.style.display = 'block';
+            setTimeout(hideMessages, 5000);
+        }
+
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+
+        function startOtpCountdown() {
+            let countdown = 30;
+            requestOtpBtn.disabled = true;
+            
+            const interval = setInterval(() => {
+                requestOtpBtn.textContent = `Resend in ${countdown}s`;
+                countdown--;
+                
+                if (countdown < 0) {
+                    clearInterval(interval);
+                    requestOtpBtn.disabled = false;
+                    requestOtpBtn.textContent = 'Resend OTP';
+                }
+            }, 1000);
+        }
+
+        // Auto-focus OTP field when contact number is entered
+        contactNumberInput.addEventListener('input', function() {
+            if (isValidContactNumber(this.value.trim())) {
+                requestOtpBtn.classList.add('btn-success');
+                requestOtpBtn.classList.remove('btn-link');
+            } else {
+                requestOtpBtn.classList.remove('btn-success');
+                requestOtpBtn.classList.add('btn-link');
+            }
+        });
+
+        // Auto-submit when OTP is complete
+        otpInput.addEventListener('input', function() {
+            if (isValidOtp(this.value.trim()) && isValidContactNumber(contactNumberInput.value.trim())) {
+                // Optional: Auto-submit after a short delay
+                setTimeout(() => {
+                    if (isValidOtp(otpInput.value.trim())) {
+                        loginForm.dispatchEvent(new Event('submit'));
+                    }
+                }, 500);
+            }
+        });
+
+        // Handle Enter key navigation
+        contactNumberInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (isValidContactNumber(this.value.trim())) {
+                    requestOtpBtn.click();
+                } else {
+                    showError('Please enter a valid contact number first');
+                }
+            }
+        });
+
+        otpInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Format contact number as user types
+        contactNumberInput.addEventListener('input', function() {
+            // Remove all non-digits
+            let value = this.value.replace(/\D/g, '');
+            
+            // Limit to 15 digits
+            if (value.length > 15) {
+                value = value.slice(0, 15);
+            }
+            
+            this.value = value;
+        });
+
+        // Format OTP as user types
+        otpInput.addEventListener('input', function() {
+            // Remove all non-digits
+            let value = this.value.replace(/\D/g, '');
+            
+            // Limit to 6 digits
+            if (value.length > 6) {
+                value = value.slice(0, 6);
+            }
+            
+            this.value = value;
+        });
+
+        // Focus contact number on page load
+        window.addEventListener('load', function() {
+            contactNumberInput.focus();
+        });
+    </script>
+</body>
+</html > 

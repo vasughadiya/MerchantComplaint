@@ -1,0 +1,11 @@
+# .dockerignore
+
+# IDE and user-specific files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# .NET build output
+**/[Bb]in
+**/[Oo]bj

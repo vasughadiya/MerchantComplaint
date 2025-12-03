@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Profile - Support Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <link rel="stylesheet" href="css/staff-navbar.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            color: #f1f5f9;
+            font-weight: 700;
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 12px;
+            color: #f1f5f9;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background: rgba(15, 23, 42, 0.5);
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+            padding: 1.25rem 1.5rem;
+        }
+
+        .card-header h5, .card-header h6 {
+            margin: 0;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Form Controls */
+        .form-control, .form-select {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            color: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            color: #f1f5f9;
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        .form-label {
+            color: #94a3b8;
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-text {
+            color: #64748b;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+
+        .btn-outline-primary {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-outline-primary:hover {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-outline-secondary {
+            border-color: rgba(71, 85, 105, 0.5);
+            color: #94a3b8;
+        }
+
+        .btn-outline-secondary:hover {
+            background: rgba(71, 85, 105, 0.2);
+            border-color: rgba(71, 85, 105, 0.7);
+        }
+
+        /* Info Grid */
+        .info-item {
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 8px;
+            border-left: 3px solid #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .info-label {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            color: #f1f5f9;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Stats Card */
+        .stat-box {
+            background: rgba(15, 23, 42, 0.3);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-2px);
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-top: 0.25rem;
+        }
+
+        /* Loading spinner */
+        .spinner-border {
+            color: #3b82f6;
+        }
+
+        /* Badge Styles */
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation loaded by staff-navbar.js -->
+
+    <!-- Main Content -->
+    <div class="container-fluid px-4 main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="bi bi-person-circle me-2"></i>My Profile
+            </h1>
+            <p class="page-subtitle">Manage your account settings and information</p>
+        </div>
+
+        <!-- Alert Container -->
+        <div id="alertContainer"></div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="text-center py-5">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3 text-muted">Loading profile...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="text-center py-5" style="display: none;">
+            <i class="bi bi-exclamation-triangle text-warning" style="font-size: 3rem;"></i>
+            <h5 class="mt-3">Error Loading Profile</h5>
+            <p class="text-muted" id="errorMessage">Unable to load profile information.</p>
+            <div class="d-flex gap-2 justify-content-center">
+                <button class="btn btn-primary" onclick="loadProfile()">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Try Again
+                </button>
+                <button class="btn btn-outline-secondary" onclick="logout()">
+                    <i class="bi bi-box-arrow-right me-2"></i>Re-login
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div id="profileContent" style="display: none;">
+            <div class="row g-4">
+                <!-- Main Content -->
+                <div class="col-lg-8">
+                    <!-- Profile Information -->
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h6>
+                                <i class="bi bi-person me-2"></i>Profile Information
+                            </h6>
+                            <button class="btn btn-outline-primary btn-sm" id="editBtn" onclick="toggleEdit()">
+                                <i class="bi bi-pencil me-1"></i>Edit
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <!-- View Mode -->
+                            <div id="viewMode">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="info-item">
+                                            <div class="info-label">Full Name</div>
+                                            <div class="info-value" id="viewFullName">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-item">
+                                            <div class="info-label">Username</div>
+                                            <div class="info-value" id="viewUsername">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-item">
+                                            <div class="info-label">Email Address</div>
+                                            <div class="info-value" id="viewEmail">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-item">
+                                            <div class="info-label">Role</div>
+                                            <div class="info-value">
+                                                <span class="badge bg-info" id="viewRole">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-item">
+                                            <div class="info-label">Status</div>
+                                            <div class="info-value" id="viewStatus">
+                                                <span class="badge bg-secondary">Unknown</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="info-item">
+                                            <div class="info-label">Member Since</div>
+                                            <div class="info-value" id="viewCreatedAt">-</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Edit Mode -->
+                            <div id="editMode" style="display: none;">
+                                <form id="profileForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="editFullName" class="form-label">Full Name *</label>
+                                            <input type="text" class="form-control" id="editFullName" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="editUsername" class="form-label">Username *</label>
+                                            <input type="text" class="form-control" id="editUsername" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="editEmail" class="form-label">Email Address *</label>
+                                            <input type="email" class="form-control" id="editEmail" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="d-flex gap-2">
+                                                <button type="submit" class="btn btn-success">
+                                                    <i class="bi bi-check-lg me-2"></i>Save Changes
+                                                </button>
+                                                <button type="button" class="btn btn-secondary" onclick="toggleEdit(false)">
+                                                    <i class="bi bi-x-lg me-2"></i>Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Change Password -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6>
+                                <i class="bi bi-shield-lock me-2"></i>Security Settings
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-3">Update your password to keep your account secure</p>
+                            
+                            <form id="passwordForm">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label for="currentPassword" class="form-label">Current Password *</label>
+                                        <input type="password" class="form-control" id="currentPassword" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="newPassword" class="form-label">New Password *</label>
+                                        <input type="password" class="form-control" id="newPassword" required minlength="6">
+                                        <div class="form-text">Min. 6 characters</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                                        <input type="password" class="form-control" id="confirmPassword" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-shield-check me-2"></i>Update Password
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Performance Stats -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6>
+                                <i class="bi bi-graph-up me-2"></i>My Performance
+                            </h6>
+                        </div>
+                        <div class="card-body" id="statsContainer">
+                            <div class="text-center py-3">
+                                <div class="spinner-border spinner-border-sm"></div>
+                                <p class="text-muted mt-2 mb-0 small">Loading stats...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6>
+                                <i class="bi bi-lightning me-2"></i>Quick Actions
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="dashboard.html" class="btn btn-outline-primary">
+                                    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                                </a>
+                                <a href="tickets.html" class="btn btn-outline-info">
+                                    <i class="bi bi-ticket-detailed me-2"></i>My Tickets
+                                </a>
+                                <a href="tickets.html?status=Open" class="btn btn-outline-warning">
+                                    <i class="bi bi-hourglass-split me-2"></i>Open Tickets
+                                </a>
+                                <a href="notifications.html" class="btn btn-outline-success">
+                                    <i class="bi bi-bell me-2"></i>Notifications
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/staff-navbar.js"></script>
+    <script>
+        // Auto-detect API base URL
+        function getApiBaseUrl() {
+            if (window.location.port === '8880' || window.location.port === '8881' || window.location.port === '8882') {
+                return window.location.origin;
+            }
+            return window.API_BASE_URL || 'http://localhost:5000';
+        }
+
+        const API_BASE = getApiBaseUrl();
+        const token = localStorage.getItem('staffJwtToken');
+        
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+
+        // Global state
+        let currentUser = null;
+        let isEditMode = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfile();
+            loadStats();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            document.getElementById('profileForm').addEventListener('submit', handleProfileUpdate);
+            document.getElementById('passwordForm').addEventListener('submit', handlePasswordChange);
+            
+            // Password confirmation validation
+            document.getElementById('confirmPassword').addEventListener('input', function() {
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = this.value;
+                
+                if (confirmPassword && newPassword !== confirmPassword) {
+                    this.setCustomValidity('Passwords do not match');
+                } else {
+                    this.setCustomValidity('');
+                }
+            });
+        }
+
+        // Load profile
+        async function loadProfile() {
+            showLoading();
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/staff/profile`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    currentUser = await response.json();
+                    displayProfile(currentUser);
+                } else if (response.status === 401) {
+                    logout();
+                } else {
+                    throw new Error('Failed to load profile');
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showError('Failed to load profile information');
+            }
+        }
+
+        // Display profile
+        function displayProfile(user) {
+            // Update view mode
+            document.getElementById('viewFullName').textContent = user.fullName || user.FullName || 'Not provided';
+            document.getElementById('viewUsername').textContent = user.username || user.Username || 'Not provided';
+            document.getElementById('viewEmail').textContent = user.email || user.Email || 'Not provided';
+            document.getElementById('viewRole').textContent = user.role || user.Role || 'Staff';
+            
+            const isActive = user.isActive !== undefined ? user.isActive : user.IsActive;
+            document.getElementById('viewStatus').innerHTML = isActive 
+                ? '<span class="badge bg-success">Active</span>'
+                : '<span class="badge bg-danger">Inactive</span>';
+            
+            const createdAt = user.createdAt || user.CreatedAt;
+            document.getElementById('viewCreatedAt').textContent = createdAt ? formatDate(createdAt) : 'Not available';
+
+            showContent();
+        }
+
+        // Toggle edit mode
+        function toggleEdit(enable = null) {
+            isEditMode = enable !== null ? enable : !isEditMode;
+            
+            const viewMode = document.getElementById('viewMode');
+            const editMode = document.getElementById('editMode');
+            const editBtn = document.getElementById('editBtn');
+
+            if (isEditMode) {
+                // Populate edit form
+                document.getElementById('editFullName').value = currentUser.fullName || currentUser.FullName || '';
+                document.getElementById('editUsername').value = currentUser.username || currentUser.Username || '';
+                document.getElementById('editEmail').value = currentUser.email || currentUser.Email || '';
+
+                viewMode.style.display = 'none';
+                editMode.style.display = 'block';
+                editBtn.innerHTML = '<i class="bi bi-x-lg me-1"></i>Cancel';
+                editBtn.className = 'btn btn-outline-secondary btn-sm';
+            } else {
+                viewMode.style.display = 'block';
+                editMode.style.display = 'none';
+                editBtn.innerHTML = '<i class="bi bi-pencil me-1"></i>Edit';
+                editBtn.className = 'btn btn-outline-primary btn-sm';
+            }
+        }
+
+        // Handle profile update
+        async function handleProfileUpdate(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="spinner-border spinner-border-sm me-2"></i>Saving...';
+
+            try {
+                const fullName = document.getElementById('editFullName').value.trim();
+                const username = document.getElementById('editUsername').value.trim();
+                const email = document.getElementById('editEmail').value.trim();
+
+                const response = await fetch(`${API_BASE}/api/staff/profile`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        FullName: fullName,
+                        Username: username,
+                        Email: email
+                    })
+                });
+
+                if (response.ok) {
+                    showSuccess('Profile updated successfully');
+                    await loadProfile();
+                    toggleEdit(false);
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to update profile');
+                }
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                showAlert('error', error.message || 'Failed to update profile');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-check-lg me-2"></i>Save Changes';
+            }
+        }
+
+        // Handle password change
+        async function handlePasswordChange(e) {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="spinner-border spinner-border-sm me-2"></i>Updating...';
+
+            try {
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (newPassword !== confirmPassword) {
+                    throw new Error('Passwords do not match');
+                }
+
+                const response = await fetch(`${API_BASE}/api/staff/change-password`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        CurrentPassword: currentPassword,
+                        NewPassword: newPassword
+                    })
+                });
+
+                if (response.ok) {
+                    showSuccess('Password updated successfully');
+                    document.getElementById('passwordForm').reset();
+                } else {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Failed to update password');
+                }
+            } catch (error) {
+                console.error('Error updating password:', error);
+                showAlert('error', error.message || 'Failed to update password');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-shield-check me-2"></i>Update Password';
+            }
+        }
+
+        // Load stats
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/staff/dashboard/stats`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const stats = await response.json();
+                    displayStats(stats);
+                } else {
+                    displayStatsError();
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                displayStatsError();
+            }
+        }
+
+        // Display stats
+        function displayStats(stats) {
+            document.getElementById('statsContainer').innerHTML = `
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <div class="stat-box">
+                            <div class="stat-value">${stats.totalTickets || 0}</div>
+                            <div class="stat-label">Total</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box">
+                            <div class="stat-value text-success">${stats.resolvedToday || 0}</div>
+                            <div class="stat-label">Today</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box">
+                            <div class="stat-value text-warning">${stats.pendingTickets || 0}</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box">
+                            <div class="stat-value text-info">${stats.inProgressTickets || 0}</div>
+                            <div class="stat-label">In Progress</div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="text-center">
+                    <small class="text-muted">Your performance metrics</small>
+                </div>
+            `;
+        }
+
+        function displayStatsError() {
+            document.getElementById('statsContainer').innerHTML = `
+                <div class="text-center text-muted py-3">
+                    <i class="bi bi-exclamation-circle mb-2"></i>
+                    <p class="mb-0 small">Stats unavailable</p>
+                </div>
+            `;
+        }
+
+        // Utility functions
+        function showLoading() {
+            document.getElementById('loadingState').style.display = 'block';
+            document.getElementById('errorState').style.display = 'none';
+            document.getElementById('profileContent').style.display = 'none';
+        }
+
+        function showContent() {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'none';
+            document.getElementById('profileContent').style.display = 'block';
+        }
+
+        function showError(message) {
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('profileContent').style.display = 'none';
+            document.getElementById('errorState').style.display = 'block';
+            document.getElementById('errorMessage').textContent = message;
+        }
+
+        function showSuccess(message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success alert-dismissible fade show';
+            alertDiv.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.getElementById('alertContainer').appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type === 'error' ? 'danger' : 'success'} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                <i class="bi bi-${type === 'error' ? 'exclamation-triangle' : 'check-circle'} me-2"></i>${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.getElementById('alertContainer').appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 5000);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString() + ' at ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function logout() {
+            localStorage.removeItem('staffJwtToken');
+            localStorage.removeItem('savedStaffUsername');
+            window.location.href = 'login.html';
+        }
+
+        // Make functions available globally
+        window.toggleEdit = toggleEdit;
+        window.loadProfile = loadProfile;
+        window.logout = logout;
+    </script>
+</body>
+</html>

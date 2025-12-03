@@ -1,0 +1,53 @@
+# This file must be in your project root folder.
+# All './' paths are relative to this file's location.
+services:
+  db:
+    image: mysql:8.0
+    container_name: mc_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Vasu@2005
+      MYSQL_DATABASE: merchant_complaint_system
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    container_name: mc_api
+    build:
+      context: .
+      dockerfile: backend/src/MerchantComplaintAPI/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=db;Database=merchant_complaint_system;User=root;Password=Vasu@2005;"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:latest
+    container_name: mc_nginx
+    ports:
+      - "8880:8880"  # Admin panel
+      - "8881:8881"  # Merchant panel
+      - "8882:8882"  # Staff panel
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./admin-frontend/public:/usr/share/nginx/html/admin
+      - ./merchant-frontend/public:/usr/share/nginx/html/merchant
+      - ./staff-frontend/public:/usr/share/nginx/html/staff
+    depends_on:
+      - api
+
+volumes:
+  db_data:

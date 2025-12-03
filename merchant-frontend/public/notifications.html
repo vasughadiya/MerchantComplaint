@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications - Merchant Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/merchant-navbar.css">
+  <link rel="stylesheet" href="css/dark-theme.css">
+  <style>
+    body{
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      min-height: 100vh;
+      color:#e6eef8;
+      font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial
+    }
+    .container{max-width:900px;padding-top:24px}
+    .card{
+      background: rgba(30, 41, 59, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(71, 85, 105, 0.3);
+      border-radius: 12px;
+      color: #f1f5f9;
+    }
+    .muted{color:#98a6bb}
+    .notif-item{
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid rgba(71, 85, 105, 0.2);
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .notif-item.unread{background:rgba(59, 130, 246, 0.08); border-left: 3px solid #3b82f6;}
+    .notif-item.chat-message{border-left:3px solid #2563eb}
+    .notif-item:hover{background: rgba(59, 130, 246, 0.12)}
+    .toast-container{position:fixed;right:16px;bottom:16px;z-index:1200}
+    .notification-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 8px;
+    }
+    .notification-icon.chat { background: #2563eb; }
+    .notification-icon.status { background: #10b981; }
+    .notification-icon.default { background: #6b7280; }
+
+    /* Chat popup styles */
+    .chat-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+    }
+    
+    .chat-popup {
+        width: 90%;
+        max-width: 500px;
+        height: 70vh;
+        max-height: 600px;
+        background: rgba(30, 41, 59, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(71, 85, 105, 0.3);
+        border-radius: 16px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    
+    .chat-header {
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        color: white;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+    }
+    
+    .chat-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1.5rem;
+        background: rgba(15, 23, 42, 0.5);
+    }
+    
+    .chat-message {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .chat-message.own {
+        align-items: flex-end;
+    }
+    
+    .message-bubble {
+        max-width: 80%;
+        padding: 10px 15px;
+        border-radius: 15px;
+        word-wrap: break-word;
+    }
+    
+    .message-bubble.own {
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        color: white;
+    }
+    
+    .message-bubble.other {
+        background: rgba(71, 85, 105, 0.3);
+        color: #f1f5f9;
+    }
+    
+    .message-time {
+        font-size: 11px;
+        color: #98a6bb;
+        margin-top: 5px;
+    }
+    
+    .message-sender {
+        font-size: 12px;
+        color: #98a6bb;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+    
+    .chat-footer {
+        padding: 1.25rem 1.5rem;
+        background: rgba(30, 41, 59, 0.95);
+        border-top: 1px solid rgba(71, 85, 105, 0.3);
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+    
+    .chat-input {
+        flex: 1;
+        border: 1px solid rgba(71, 85, 105, 0.5);
+        background: rgba(30, 41, 59, 0.8);
+        color: #f1f5f9;
+        border-radius: 25px;
+        padding: 10px 15px;
+        resize: none;
+        max-height: 100px;
+    }
+    
+    .chat-input:focus {
+        background: rgba(30, 41, 59, 0.9);
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        color: #f1f5f9;
+        outline: none;
+    }
+    
+    .chat-send-btn {
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #3b82f6, #6366f1);
+        border: none;
+        transition: all 0.3s ease;
+    }
+    
+    .chat-send-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+    }
+    
+    .empty-chat {
+        text-align: center;
+        color: #98a6bb;
+        margin-top: 50px;
+    }
+
+    @media (max-width: 768px) {
+        .chat-popup {
+            width: 95%;
+            height: 80vh;
+        }
+    }
+
+    .main-content {
+        padding: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar will be automatically injected here by merchant-navbar.js -->
+
+  <div class="container main-content">
+    <h3 class="mb-3" style="color: #f1f5f9;">
+      <i class="bi bi-bell me-2"></i>Notifications
+    </h3>
+    <div class="card p-3 mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="muted">Recent notifications for your account</div>
+        <div>
+          <button id="markAllBtn" class="btn btn-sm btn-primary">Mark all as read</button>
+        </div>
+      </div>
+      <div id="notificationsList"></div>
+      <div id="noNotifs" class="text-center muted mt-3 d-none">No notifications</div>
+    </div>
+  </div>
+
+  <!-- Chat Popup Overlay -->
+  <div class="chat-overlay" id="chatOverlay">
+    <div class="chat-popup">
+        <div class="chat-header">
+            <div>
+                <h6 class="mb-0">
+                    <i class="bi bi-chat-dots me-2"></i>
+                    <span id="chatTitle">Chat</span>
+                </h6>
+                <small id="chatSubtitle" class="opacity-75"></small>
+            </div>
+            <button id="chatCloseBtn" class="btn btn-sm btn-light">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <div class="chat-body" id="chatMessages">
+            <div class="empty-chat">
+                <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                <p class="mt-2">Start a conversation</p>
+            </div>
+        </div>
+        
+        <div class="chat-footer">
+            <textarea 
+                id="chatInput" 
+                class="chat-input" 
+                placeholder="Type your message..." 
+                rows="1"></textarea>
+            <button id="chatSendBtn" class="btn btn-primary chat-send-btn">
+                <i class="bi bi-send text-white"></i>
+            </button>
+        </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/merchant-navbar.js"></script>
+  <script>
+    // Auto-detect API base URL based on environment
+    function getApiBaseUrl() {
+      // Check if we're running through nginx proxy
+      if (window.location.port === '8880' || window.location.port === '8881') {
+        // Running through nginx - API is proxied at /api/
+        return window.location.origin;
+      }
+      // Development mode - direct API access
+      return window.API_BASE_URL || 'http://localhost:5000';
+    }
+    
+    const API_BASE = getApiBaseUrl();
+    const token = localStorage.getItem('jwtToken');
+    if (!token) window.location.href = 'login.html';
+
+    const listEl = document.getElementById('notificationsList');
+    const noNotifs = document.getElementById('noNotifs');
+    const markAllBtn = document.getElementById('markAllBtn');
+    const toastContainer = document.getElementById('toastContainer');
+
+    // Chat elements
+    const chatOverlay = document.getElementById('chatOverlay');
+    const chatCloseBtn = document.getElementById('chatCloseBtn');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatInput = document.getElementById('chatInput');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatTitle = document.getElementById('chatTitle');
+    const chatSubtitle = document.getElementById('chatSubtitle');
+
+    let currentChatComplaintId = null;
+    let chatPollHandle = null;
+
+    // Chat event listeners
+    chatCloseBtn.addEventListener('click', closeChatPopup);
+    chatSendBtn.addEventListener('click', sendChatMessage);
+    chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendChatMessage();
+        }
+    });
+
+    // Auto-resize chat input
+    chatInput.addEventListener('input', () => {
+        chatInput.style.height = 'auto';
+        chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + 'px';
+    });
+
+    // Close chat on overlay click
+    chatOverlay.addEventListener('click', (e) => {
+        if (e.target === chatOverlay) {
+            closeChatPopup();
+        }
+    });
+
+    // Close chat on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && chatOverlay.style.display === 'flex') {
+            closeChatPopup();
+        }
+    });
+
+    async function fetchNotifs(){
+      try{
+        const res = await fetch(`${API_BASE}/api/notifications`, { headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok) throw new Error('Failed');
+        const items = await res.json();
+        renderNotifs(items);
+      }catch(e){ console.error(e); }
+    }
+
+    function safePayloadText(n){
+      if (!n) return '';
+      const raw = n.payload || n.Payload || n.PayloadRaw || '';
+      if (!raw) return '';
+      try{
+        const obj = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+        return obj?.message || obj?.body || JSON.stringify(obj);
+      }catch{ return typeof raw === 'string' ? raw : JSON.stringify(raw); }
+    }
+
+    function getNotificationInfo(n) {
+      const payload = safeParsePayload(n);
+      const templateKey = n.templateKey || '';
+      
+      let icon = 'default';
+      let title = 'Notification';
+      let actionUrl = null;
+      let actionText = null;
+
+      if (templateKey === 'new_chat_message') {
+        icon = 'chat';
+        title = 'New Chat Message';
+        if (payload && payload.complaintId) {
+          actionUrl = `javascript:openChatPopup(${payload.complaintId}, '${payload.ticketId || `Complaint #${payload.complaintId}`}')`;
+          actionText = 'Open Chat';
+        }
+      } else if (templateKey === 'status_request_processed') {
+        icon = 'status';
+        title = 'Status Request Processed';
+        if (payload && payload.complaintId) {
+          actionUrl = `dashboard.html`;
+          actionText = 'View Dashboard';
+        }
+      } else if (templateKey.includes('status') || templateKey.includes('update')) {
+        icon = 'status';
+        title = 'Status Update';
+        if (payload && payload.complaintId) {
+          actionUrl = `dashboard.html`;
+          actionText = 'View Dashboard';
+        }
+      }
+
+      return { icon, title, actionUrl, actionText, payload };
+    }
+
+    function safeParsePayload(n){
+      if (!n) return null;
+      const raw = n.payload || n.Payload || n.PayloadRaw || '';
+      if (!raw) return null;
+      try{
+        return (typeof raw === 'string') ? JSON.parse(raw) : raw;
+      }catch{ return { text: raw }; }
+    }
+
+    function renderNotifs(items){
+      listEl.innerHTML = '';
+      if (!items || items.length===0){ noNotifs.classList.remove('d-none'); return; }
+      noNotifs.classList.add('d-none');
+      
+      items.forEach(n=>{
+        const payloadText = safePayloadText(n);
+        const isPending = (n.status||'').toUpperCase()==='PENDING';
+        const notifInfo = getNotificationInfo(n);
+        
+        const row = document.createElement('div');
+        row.className = `p-3 mb-2 notif-item ${isPending ? 'unread' : ''}`;
+        
+        // Add special class for chat messages
+        if (notifInfo.icon === 'chat') {
+          row.classList.add('chat-message');
+        }
+
+        // Create icon
+        const iconClass = notifInfo.icon === 'chat' ? 'bi-chat-dots' : 
+                         notifInfo.icon === 'status' ? 'bi-info-circle' : 'bi-bell';
+
+        // Create action buttons - special handling for chat messages
+        let actionButtons = `<button class="btn btn-sm btn-outline-light mark-read" data-id="${n.id}">Mark read</button>`;
+        
+        if (notifInfo.actionUrl && notifInfo.actionText) {
+          if (notifInfo.icon === 'chat') {
+            // For chat messages, create a button that calls openChatPopup
+            const complaintId = notifInfo.payload?.complaintId;
+            const ticketId = notifInfo.payload?.ticketId || `Complaint #${complaintId}`;
+            actionButtons = `
+              <button class="btn btn-sm btn-primary me-2 chat-open-btn" 
+                      data-complaint-id="${complaintId}"
+                      data-ticket-id="${ticketId}">${notifInfo.actionText}</button>
+              ${actionButtons}
+            `;
+          } else {
+            actionButtons = `
+              <a href="${notifInfo.actionUrl}" class="btn btn-sm btn-primary me-2">${notifInfo.actionText}</a>
+              ${actionButtons}
+            `;
+          }
+        }
+
+        // Format message text for chat notifications
+        let displayText = payloadText;
+        if (notifInfo.payload && notifInfo.payload.senderName && notifInfo.payload.message) {
+          displayText = `${notifInfo.payload.senderName}: ${notifInfo.payload.message}`;
+        }
+
+        row.innerHTML = `
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center mb-1">
+                <div class="notification-icon ${notifInfo.icon}">
+                  <i class="${iconClass} text-white"></i>
+                </div>
+                <div style="font-weight:600">${escapeHtml(notifInfo.title)}</div>
+              </div>
+              <div class="muted small">${new Date(n.createdAt).toLocaleString()}</div>
+              <div class="mt-1">${escapeHtml(displayText)}</div>
+              ${notifInfo.payload && notifInfo.payload.ticketId ? 
+                `<div class="small muted mt-1">Ticket: ${escapeHtml(notifInfo.payload.ticketId)}</div>` : ''}
+            </div>
+            <div class="text-end">
+              ${actionButtons}
+            </div>
+          </div>
+        `;
+        
+        listEl.appendChild(row);
+      });
+
+      // attach handlers after rendering
+      document.querySelectorAll('.mark-read').forEach(btn=> btn.addEventListener('click', async (e)=>{
+        const id = e.currentTarget.dataset.id; 
+        await markRead(id); 
+        await fetchNotifs();
+      }));
+
+      // attach chat button handlers
+      document.querySelectorAll('.chat-open-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const complaintId = btn.dataset.complaintId;
+          const ticketId = btn.dataset.ticketId;
+          openChatPopup(complaintId, ticketId);
+        });
+      });
+    }
+
+    // helper to escape html
+    function escapeHtml(s){ 
+      if (!s) return ''; 
+      return String(s).replace(/[&<>"'`]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;',"`":'&#96;'})[c]); 
+    }
+
+    async function markRead(id){
+      try{
+        await fetch(`${API_BASE}/api/notifications/${id}/mark-read`, { method:'POST', headers:{ Authorization:`Bearer ${token}` } });
+      }catch(e){ console.error('markRead failed', e); }
+    }
+
+    markAllBtn.addEventListener('click', async ()=>{
+      try{ 
+        await fetch(`${API_BASE}/api/notifications/mark-all-read`, { method:'POST', headers:{ Authorization:`Bearer ${token}` } }); 
+        fetchNotifs(); 
+      } catch(e){ console.error(e); }
+    });
+
+    // Chat Functions
+    function openChatPopup(complaintId, ticketId) {
+        currentChatComplaintId = complaintId;
+        
+        // Set title and subtitle
+        chatTitle.textContent = `Chat - ${ticketId || `Complaint #${complaintId}`}`;
+        chatSubtitle.textContent = 'Real-time messaging';
+        
+        // Show overlay
+        chatOverlay.style.display = 'flex';
+        
+        // Load chat messages
+        loadChatMessages();
+        
+        // Start polling
+        startChatPolling();
+        
+        // Focus input
+        setTimeout(() => chatInput.focus(), 100);
+    }
+
+    function closeChatPopup() {
+        chatOverlay.style.display = 'none';
+        stopChatPolling();
+        currentChatComplaintId = null;
+        
+        // Clear chat
+        chatMessages.innerHTML = `
+            <div class="empty-chat">
+                <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                <p class="mt-2">Start a conversation</p>
+            </div>
+        `;
+        chatInput.value = '';
+        chatInput.style.height = 'auto';
+    }
+
+    async function loadChatMessages() {
+        if (!currentChatComplaintId) return;
+        
+        try {
+            const res = await fetch(`${API_BASE}/api/chat/${currentChatComplaintId}/messages`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            
+            if (!res.ok) throw new Error('Failed to load messages');
+            
+            const messages = await res.json();
+            renderChatMessages(messages);
+            
+            // Mark messages as read
+            await markChatMessagesRead();
+            
+        } catch (error) {
+            console.error('Error loading chat messages:', error);
+        }
+    }
+
+    function renderChatMessages(messages) {
+        const currentUserId = getCurrentUserId();
+        
+        if (!messages || messages.length === 0) {
+            chatMessages.innerHTML = `
+                <div class="empty-chat">
+                    <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                    <p class="mt-2">Start a conversation</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Store scroll position
+        const wasAtBottom = chatMessages.scrollHeight - chatMessages.clientHeight <= chatMessages.scrollTop + 1;
+
+        chatMessages.innerHTML = '';
+        messages.forEach(message => {
+            const isOwn = message.senderId === currentUserId && message.senderType === 'Merchant';
+            const messageEl = createChatMessageElement(message, isOwn);
+            chatMessages.appendChild(messageEl);
+        });
+
+        // Scroll to bottom if was at bottom or if first load
+        if (wasAtBottom || messages.length <= 5) {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+    }
+
+    function createChatMessageElement(message, isOwn) {
+        const messageEl = document.createElement('div');
+        messageEl.className = `chat-message ${isOwn ? 'own' : ''}`;
+        
+        const time = new Date(message.createdAt).toLocaleTimeString([], { 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        });
+
+        messageEl.innerHTML = `
+            ${!isOwn ? `<div class="message-sender">${escapeHtml(message.senderName)}</div>` : ''}
+            <div class="message-bubble ${isOwn ? 'own' : 'other'}">
+                ${escapeHtml(message.message)}
+            </div>
+            <div class="message-time">${time}</div>
+        `;
+
+        return messageEl;
+    }
+
+    async function sendChatMessage() {
+        const message = chatInput.value.trim();
+        
+        if (!message || !currentChatComplaintId) return;
+
+        chatSendBtn.disabled = true;
+
+        try {
+            const res = await fetch(`${API_BASE}/api/chat/send`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    complaintId: currentChatComplaintId,
+                    message: message
+                })
+            });
+
+            if (!res.ok) throw new Error('Failed to send message');
+
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+            
+            // Reload messages immediately
+            await loadChatMessages();
+
+        } catch (error) {
+            console.error('Error sending message:', error);
+            alert('Failed to send message. Please try again.');
+        } finally {
+            chatSendBtn.disabled = false;
+            chatInput.focus();
+        }
+    }
+
+    async function markChatMessagesRead() {
+        if (!currentChatComplaintId) return;
+        
+        try {
+            await fetch(`${API_BASE}/api/chat/${currentChatComplaintId}/mark-read`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            
+            // Refresh notifications to reflect read status
+            await fetchNotifs();
+            
+        } catch (error) {
+            console.error('Error marking messages as read:', error);
+        }
+    }
+
+    function startChatPolling() {
+        if (chatPollHandle) clearInterval(chatPollHandle);
+        chatPollHandle = setInterval(loadChatMessages, 3000);
+    }
+
+    function stopChatPolling() {
+        if (chatPollHandle) {
+            clearInterval(chatPollHandle);
+            chatPollHandle = null;
+        }
+    }
+
+    function getCurrentUserId() {
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return parseInt(payload.id || payload.sub || payload.nameid);
+        } catch {
+            return null;
+        }
+    }
+
+    // polling
+    fetchNotifs();
+    setInterval(fetchNotifs, 30000);
+
+    // Show toasts for new notifications
+    function showToast(title, body, type = 'default'){
+      const iconClass = type === 'chat' ? 'bi-chat-dots' : 
+                       type === 'status' ? 'bi-info-circle' : 'bi-bell';
+      
+      const t = document.createElement('div'); 
+      t.className = 'toast align-items-center text-bg-dark border-0 show'; 
+      t.role='alert'; 
+      t.ariaLive='assertive'; 
+      t.ariaAtomic='true';
+      
+      t.innerHTML = `
+        <div class="d-flex">
+          <div class="toast-body"> 
+            <div class="d-flex align-items-center">
+              <i class="${iconClass} me-2"></i>
+              <div>
+                <strong>${escapeHtml(title)}</strong>
+                <div>${escapeHtml(body)}</div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      `;
+      
+      toastContainer.appendChild(t);
+      setTimeout(()=> t.remove(), 8000);
+    }
+
+    // Enhanced notification demo: show proper toasts based on notification type
+    (async ()=>{
+      try{
+        const res = await fetch(`${API_BASE}/api/notifications`, { headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok) return; 
+        const items = await res.json();
+        
+        items.filter(n=> (n.status||'').toUpperCase()==='PENDING').slice(0,3).forEach(n=> {
+          const notifInfo = getNotificationInfo(n);
+          let displayText = safePayloadText(n);
+          
+          if (notifInfo.payload && notifInfo.payload.senderName && notifInfo.payload.message) {
+            displayText = `${notifInfo.payload.senderName}: ${notifInfo.payload.message}`;
+          }
+          
+          showToast(notifInfo.title, displayText || '', notifInfo.icon);
+        });
+      }catch(e){ }
+    })();
+  </script>
+</body>
+</html>

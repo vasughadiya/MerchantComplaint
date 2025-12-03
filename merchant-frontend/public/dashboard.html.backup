@@ -1,0 +1,1284 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Merchant Dashboard - Merchant Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Unified Navbar */
+        .navbar {
+            background: rgba(30, 41, 59, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #f1f5f9 !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+        }
+
+        .btn-link {
+            color: #f1f5f9;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 10px;
+            padding: 0.5rem 0.75rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-link:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-1px);
+            color: #f1f5f9;
+        }
+
+        .dropdown-toggle {
+            background: rgba(59, 130, 246, 0.1) !important;
+            border: 1px solid rgba(59, 130, 246, 0.2) !important;
+            color: #f1f5f9 !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+        }
+
+        .dropdown-menu {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 10px;
+            padding: 0.5rem;
+        }
+
+        .dropdown-item {
+            color: #f1f5f9;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+        }
+
+        .dropdown-divider {
+            border-color: rgba(71, 85, 105, 0.3);
+        }
+
+        /* Main Content */
+        .container {
+            padding-top: 2rem;
+        }
+
+        h3, h5, h6 {
+            color: #f1f5f9;
+        }
+
+        .text-muted {
+            color: #94a3b8 !important;
+        }
+
+        /* Metric Cards */
+        .metric {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .metric .label {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric .value {
+            color: #f1f5f9;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .metric-blue { border-left: 3px solid #3b82f6; }
+        .metric-yellow { border-left: 3px solid #f59e0b; }
+        .metric-teal { border-left: 3px solid #14b8a6; }
+        .metric-green { border-left: 3px solid #10b981; }
+
+        /* Card Styles */
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 12px;
+            color: #f1f5f9;
+        }
+
+        .card-header {
+            background: rgba(15, 23, 42, 0.5);
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+            padding: 1.25rem 1.5rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Form Controls */
+        .form-control, .form-select {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            color: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            color: #f1f5f9;
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-outline-secondary {
+            border-color: rgba(71, 85, 105, 0.5);
+            color: #94a3b8;
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .btn-outline-secondary:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-outline-primary {
+            border-color: rgba(59, 130, 246, 0.5);
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .btn-outline-primary:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-chat {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+            color: #3b82f6;
+        }
+
+        .btn-chat:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        /* Table Styles */
+        .table {
+            color: #f1f5f9;
+        }
+
+        .table thead th {
+            background: rgba(15, 23, 42, 0.5);
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+            padding: 1rem;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+            transition: background 0.2s ease;
+        }
+
+        .table tbody tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+        .table-light {
+            --bs-table-bg: rgba(15, 23, 42, 0.5);
+            --bs-table-color: #94a3b8;
+        }
+
+        /* Badge Styles */
+        .badge {
+            padding: 0.35rem 0.75rem;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .badge-category {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+        }
+
+        .badge-priority {
+            font-size: 0.75rem;
+        }
+
+        .badge-urgent { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+        .badge-high { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+        .badge-normal { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .badge-low { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+
+        /* Pagination */
+        .pagination {
+            gap: 0.25rem;
+        }
+
+        .page-link {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            color: #f1f5f9;
+            border-radius: 6px;
+            padding: 0.5rem 0.75rem;
+            margin: 0 0.125rem;
+        }
+
+        .page-link:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+            color: #f1f5f9;
+        }
+
+        .page-item.active .page-link {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border-color: #3b82f6;
+        }
+
+        .page-item.disabled .page-link {
+            background: rgba(30, 41, 59, 0.4);
+            border-color: rgba(71, 85, 105, 0.2);
+            color: #64748b;
+        }
+
+        /* Chat Popup */
+        .chat-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .chat-popup {
+            width: 90%;
+            max-width: 500px;
+            height: 70vh;
+            max-height: 600px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .chat-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .chat-footer {
+            padding: 1.25rem 1.5rem;
+            background: rgba(30, 41, 59, 0.95);
+            border-top: 1px solid rgba(71, 85, 105, 0.3);
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            background: rgba(30, 41, 59, 0.8);
+            color: #f1f5f9;
+            border-radius: 20px;
+            padding: 0.75rem 1.25rem;
+            resize: none;
+        }
+
+        .chat-send-btn {
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-message.own {
+            align-items: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 75%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            word-wrap: break-word;
+        }
+
+        .message-bubble.own {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+        }
+
+        .message-bubble.other {
+            background: rgba(71, 85, 105, 0.3);
+            color: #f1f5f9;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 0.25rem;
+        }
+
+        .message-sender {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .empty-chat {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 50px;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 12px;
+            color: #f1f5f9;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .modal-body {
+            background: rgba(15, 23, 42, 0.3);
+        }
+
+        .btn-close {
+            filter: invert(1);
+        }
+
+        /* Links */
+        a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #60a5fa;
+        }
+
+        .ticket-detail-link {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        .ticket-detail-link:hover {
+            color: #60a5fa;
+            text-decoration: underline;
+        }
+
+        /* Spinner */
+        .spinner-border {
+            color: #3b82f6;
+        }
+
+        /* Toast */
+        .toast {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            color: #f1f5f9;
+        }
+
+        .toast-body {
+            color: #f1f5f9;
+        }
+
+        /* List Group */
+        .list-group-item {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Unified Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <div class="brand-icon">
+                    <i class="bi bi-shop-window"></i>
+                </div>
+                <span>Merchant Portal</span>
+            </a>
+            
+            <div class="d-flex align-items-center gap-3">
+                <!-- Notifications -->
+                <a id="merchantNotifBtn" href="notifications.html" class="btn btn-link position-relative" title="Notifications">
+                    <i class="bi bi-bell"></i>
+                    <span id="merchantNotifCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                </a>
+                
+                <!-- User Menu -->
+                <div class="dropdown">
+                    <button class="btn dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-2"></i>
+                        <span id="merchantDisplayName">Merchant</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="notifications.html"><i class="bi bi-bell me-2"></i>Notifications</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" id="logoutFromDropdown"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="mb-1"><i class="bi bi-speedometer2 me-2"></i>Complaints Dashboard</h3>
+                <p class="text-muted mb-0">Manage and track your complaint submissions</p>
+            </div>
+            <a href="new-complaint.html" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-2"></i>New Complaint
+            </a>
+        </div>
+
+        <!-- Metrics Row -->
+        <div class="row g-3 mb-4" id="metrics-row">
+            <div class="col-md-3">
+                <div class="metric metric-blue">
+                    <div>
+                        <div class="label">Total Complaints</div>
+                        <div class="value" id="metricTotal">0</div>
+                    </div>
+                    <div><i class="bi bi-file-earmark-text" style="font-size:24px;opacity:0.9;color:#3b82f6"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric metric-yellow">
+                    <div>
+                        <div class="label">Pending</div>
+                        <div class="value" id="metricPending">0</div>
+                    </div>
+                    <div><i class="bi bi-clock" style="font-size:24px;opacity:0.9;color:#f59e0b"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric metric-teal">
+                    <div>
+                        <div class="label">In Progress</div>
+                        <div class="value" id="metricInProgress">0</div>
+                    </div>
+                    <div><i class="bi bi-gear" style="font-size:24px;opacity:0.9;color:#14b8a6"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric metric-green">
+                    <div>
+                        <div class="label">Resolved</div>
+                        <div class="value" id="metricResolved">0</div>
+                    </div>
+                    <div><i class="bi bi-check-circle" style="font-size:24px;opacity:0.9;color:#10b981"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaints Panel -->
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>My Complaints</h5>
+                        <small class="text-muted">View and manage your submitted complaints</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <select id="perPage" class="form-select form-select-sm" style="width:auto;">
+                            <option value="10">10 per page</option>
+                            <option value="25">25 per page</option>
+                            <option value="50">50 per page</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <!-- Filters -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-3">
+                        <select id="statusFilter" class="form-select form-select-sm">
+                            <option value="">All Status</option>
+                            <option value="Open">Open</option>
+                            <option value="In-Progress">In-Progress</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="priorityFilter" class="form-select form-select-sm">
+                            <option value="">All Priority</option>
+                            <option value="Low">Low</option>
+                            <option value="Normal">Normal</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input id="searchInput" class="form-control form-control-sm" placeholder="Search complaints..." />
+                            <button id="searchBtn" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 60px;">#</th>
+                                <th style="width: 120px;">Ticket ID</th>
+                                <th style="width: 140px;">Date Created</th>
+                                <th style="width: 120px;">Category</th>
+                                <th>Description</th>
+                                <th style="width: 90px;">Priority</th>
+                                <th style="width: 100px;">Status</th>
+                                <th style="width: 100px;">SLA Status</th>
+                                <th style="width: 80px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaintsBody">
+                            <tr>
+                                <td colspan="9" class="text-center py-4">
+                                    <div class="spinner-border" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Complaints pagination">
+                    <ul class="pagination justify-content-end mt-3" id="pagination">
+                        <!-- Pagination will be populated here -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Popup Overlay -->
+    <div class="chat-overlay" id="chatOverlay" style="display: none;">
+        <div class="chat-popup">
+            <div class="chat-header">
+                <div>
+                    <h6 class="mb-0">
+                        <i class="bi bi-chat-dots me-2"></i>
+                        <span id="chatTitle">Chat</span>
+                    </h6>
+                    <small id="chatSubtitle" class="opacity-75"></small>
+                </div>
+                <button id="chatCloseBtn" class="btn btn-sm btn-light">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            
+            <div class="chat-body" id="chatMessages">
+                <div class="empty-chat">
+                    <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                    <p class="mt-2">Start a conversation</p>
+                </div>
+            </div>
+            
+            <div class="chat-footer">
+                <textarea 
+                    id="chatInput" 
+                    class="chat-input" 
+                    placeholder="Type your message..." 
+                    rows="1"></textarea>
+                <button id="chatSendBtn" class="btn btn-primary chat-send-btn">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Detail Modal -->
+    <div class="modal fade" id="ticketModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Complaint Details <small id="modalTicketSub" class="text-muted"></small></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-md-8">
+                <h6 id="modalTicketIdH">Complaint Information</h6>
+                <p id="modalShortDescription" class="text-muted mb-3"></p>
+                
+                <table class="table table-borderless">
+                  <tbody>
+                    <tr><th width="120">Ticket ID:</th><td id="modalTicketId"></td></tr>
+                    <tr><th>Created:</th><td id="modalCreated"></td></tr>
+                    <tr><th>Last Updated:</th><td id="modalUpdated"></td></tr>
+                    <tr><th>Assigned To:</th><td id="modalAssigned"></td></tr>
+                    <tr><th>Device/Order:</th><td id="modalDeviceOrder"></td></tr>
+                  </tbody>
+                </table>
+
+                <h6>Status History</h6>
+                <ul class="list-group mb-3" id="modalHistory"></ul>
+              </div>
+
+              <div class="col-md-4">
+                <h6>Submit Feedback</h6>
+                <div class="mb-3">
+                  <select id="modalFeedbackRating" class="form-select mb-2">
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Good</option>
+                    <option value="3">⭐⭐⭐ Average</option>
+                    <option value="2">⭐⭐ Poor</option>
+                    <option value="1">⭐ Terrible</option>
+                  </select>
+                  <textarea id="modalFeedbackComments" class="form-control mb-2" rows="3" placeholder="Share your feedback..."></textarea>
+                  <button id="modalSubmitFeedbackBtn" class="btn btn-success w-100 mb-3">
+                    <i class="bi bi-star me-2"></i>Submit Feedback
+                  </button>
+                </div>
+
+                <h6>Request Status Change</h6>
+                <div>
+                  <select id="modalRequestStatusSelect" class="form-select mb-2">
+                    <option value="">Select Status</option>
+                    <option value="Open">Open</option>
+                    <option value="In-Progress">In-Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Closed">Closed</option>
+                  </select>
+                  <textarea id="modalRequestNotes" class="form-control mb-2" rows="2" placeholder="Notes for admin (optional)"></textarea>
+                  <button id="modalRequestStatusBtn" class="btn btn-primary w-100">
+                    <i class="bi bi-arrow-repeat me-2"></i>Request Change
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-detect API base URL based on environment
+        function getApiBaseUrl() {
+            if (window.location.port === '8880' || window.location.port === '8881') {
+                return window.location.origin;
+            }
+            return window.API_BASE_URL || 'http://localhost:5000';
+        }
+        
+        const API_BASE = getApiBaseUrl();
+        console.log('Dashboard using API_BASE:', API_BASE);
+        const token = localStorage.getItem('jwtToken');
+        console.log('JWT Token present:', !!token);
+        
+        if (!token) {
+            console.log('No JWT token found, redirecting to login');
+            window.location.href = 'login.html';
+        }
+
+        // DOM Elements
+        const metricTotal = document.getElementById('metricTotal');
+        const metricPending = document.getElementById('metricPending');
+        const metricInProgress = document.getElementById('metricInProgress');
+        const metricResolved = document.getElementById('metricResolved');
+        const complaintsBody = document.getElementById('complaintsBody');
+        const perPage = document.getElementById('perPage');
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const priorityFilter = document.getElementById('priorityFilter');
+        const searchBtn = document.getElementById('searchBtn');
+        const pagination = document.getElementById('pagination');
+
+        // Chat elements
+        const chatOverlay = document.getElementById('chatOverlay');
+        const chatCloseBtn = document.getElementById('chatCloseBtn');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatTitle = document.getElementById('chatTitle');
+        const chatSubtitle = document.getElementById('chatSubtitle');
+
+        // Modal and ticket detail functionality
+        const bsTicketModalEl = document.getElementById('ticketModal');
+        const bsTicketModal = new bootstrap.Modal(bsTicketModalEl);
+        const modalTicketId = document.getElementById('modalTicketId');
+        const modalShortDescription = document.getElementById('modalShortDescription');
+        const modalCreated = document.getElementById('modalCreated');
+        const modalUpdated = document.getElementById('modalUpdated');
+        const modalAssigned = document.getElementById('modalAssigned');
+        const modalDeviceOrder = document.getElementById('modalDeviceOrder');
+        const modalHistory = document.getElementById('modalHistory');
+        const modalFeedbackRating = document.getElementById('modalFeedbackRating');
+        const modalFeedbackComments = document.getElementById('modalFeedbackComments');
+        const modalSubmitFeedbackBtn = document.getElementById('modalSubmitFeedbackBtn');
+        const modalRequestStatusSelect = document.getElementById('modalRequestStatusSelect');
+        const modalRequestNotes = document.getElementById('modalRequestNotes');
+        const modalRequestStatusBtn = document.getElementById('modalRequestStatusBtn');
+
+        let currentModalTicketId = null;
+
+        let complaints = [];
+        let filtered = [];
+        let currentPage = 1;
+        let currentChatComplaintId = null;
+        let chatPollHandle = null;
+
+        // Initialize page
+        window.addEventListener('load', () => { 
+            load(); 
+            loadMerchantProfile(); 
+        });
+        
+        // Load merchant profile for display name and check activation status
+        async function loadMerchantProfile() {
+            try {
+                const res = await fetch(`${API_BASE}/api/merchants/me`, { headers: { Authorization: `Bearer ${token}` } });
+                if (res.ok) {
+                    const data = await res.json();
+                    
+                    // Check if this is a deactivation response
+                    if (data.isActive === false) {
+                        console.log('Merchant account is deactivated, redirecting...');
+                        alert('Your account has been deactivated by the administrator.');
+                        window.location.href = 'account-deactivated.html';
+                        return;
+                    }
+                    
+                    // Normal profile data
+                    const displayName = data.merchantName || 'Merchant';
+                    document.getElementById('merchantDisplayName').textContent = displayName;
+                } else if (res.status === 403) {
+                    // Forbidden - likely deactivated
+                    console.log('Access forbidden, likely deactivated account');
+                    window.location.href = 'account-deactivated.html';
+                } else {
+                    console.error('Failed to load merchant profile:', res.status);
+                }
+            } catch (e) {
+                console.error('Failed to load merchant profile:', e);
+                // Check if it's a network error or API error
+                if (e.message.includes('deactivated') || e.message.includes('forbidden')) {
+                    window.location.href = 'account-deactivated.html';
+                }
+            }
+        }
+
+        // Enhanced load function with activation check
+        async function load(){
+            try{
+                // First check merchant activation status
+                const statusRes = await fetch(`${API_BASE}/api/merchants/status`, { 
+                    headers: { Authorization: `Bearer ${token}` } 
+                });
+                
+                if (statusRes.ok) {
+                    const statusData = await statusRes.json();
+                    if (!statusData.isActive) {
+                        console.log('Merchant is deactivated, redirecting...');
+                        window.location.href = 'account-deactivated.html';
+                        return;
+                    }
+                } else if (statusRes.status === 403 || statusRes.status === 401) {
+                    window.location.href = 'account-deactivated.html';
+                    return;
+                }
+
+                console.log('Loading complaints from:', `${API_BASE}/api/complaints`);
+                
+                const res = await fetch(`${API_BASE}/api/complaints`, { 
+                    headers: { 
+                        Authorization: `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    } 
+                });
+                
+                console.log('Response status:', res.status);
+                
+                if (res.status === 403) {
+                    // Forbidden - likely deactivated account
+                    console.log('Access forbidden to complaints, redirecting to deactivation page');
+                    window.location.href = 'account-deactivated.html';
+                    return;
+                }
+                
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    console.error('API Error:', res.status, errorText);
+                    
+                    // Check for deactivation messages in error text
+                    if (errorText.includes('deactivated') || errorText.includes('inactive')) {
+                        window.location.href = 'account-deactivated.html';
+                        return;
+                    }
+                    
+                    throw new Error(`HTTP ${res.status}: ${errorText || 'Failed to load'}`);
+                }
+                
+                complaints = await res.json();
+                console.log('Loaded complaints:', complaints.length);
+                applyFilters();
+                renderMetrics();
+                render();
+            }catch(e){
+                console.error('Load error:', e);
+                
+                // Check for deactivation-related errors
+                if (e.message.includes('deactivated') || e.message.includes('forbidden') || e.message.includes('inactive')) {
+                    window.location.href = 'account-deactivated.html';
+                    return;
+                }
+                
+                complaintsBody.innerHTML = `<tr><td colspan="9" class="text-center py-4 text-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Error loading complaints: ${e.message}
+                </td></tr>`;
+            }
+        }
+
+        // Enhanced metrics rendering
+        function renderMetrics(){
+            const total = complaints.length;
+            const pending = complaints.filter(c => c.status === 'Open').length;
+            const inProgress = complaints.filter(c => c.status === 'In-Progress').length;
+            const resolved = complaints.filter(c => c.status === 'Resolved' || c.status === 'Closed').length;
+
+            metricTotal.textContent = total;
+            metricPending.textContent = pending;
+            metricInProgress.textContent = inProgress;
+            metricResolved.textContent = resolved;
+        }
+
+        function applyFilters(){
+            const q = (searchInput.value || '').toLowerCase().trim();
+            const status = (statusFilter.value || '').trim();
+            const priority = (priorityFilter.value || '').trim();
+            
+            filtered = complaints.filter(c => {
+                if (status && (c.status || '') !== status) return false;
+                if (priority && (c.priority || '') !== priority) return false;
+                if (!q) return true;
+                return (c.ticketId || '').toLowerCase().includes(q) || 
+                       (c.shortDescription || '').toLowerCase().includes(q) || 
+                       (c.categoryName || '').toLowerCase().includes(q);
+            });
+        }
+
+        // Enhanced table rendering
+        function render(){
+            complaintsBody.innerHTML = '';
+            const pageSize = parseInt(perPage.value) || 10;
+            const total = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(total / pageSize));
+            
+            if (currentPage > totalPages) currentPage = totalPages;
+            
+            const start = (currentPage - 1) * pageSize;
+            const pageItems = filtered.slice(start, start + pageSize);
+
+            if (pageItems.length === 0) {
+                complaintsBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="text-center py-4 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2 opacity-50"></i>
+                            <div>No complaints found</div>
+                            <small>Try adjusting your filters or create a new complaint</small>
+                        </td>
+                    </tr>`;
+                renderPagination(0, 0);
+                return;
+            }
+
+            pageItems.forEach((c, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="fw-medium">${start + i + 1}</td>
+                    <td>
+                        <a href="#" class="ticket-detail-link fw-medium" data-id="${c.id}">
+                            ${c.ticketId}
+                        </a>
+                    </td>
+                    <td class="text-muted">
+                        <small>${formatDate(c.createdAt)}</small>
+                    </td>
+                    <td>
+                        <span class="badge badge-category">${c.categoryName || 'N/A'}</span>
+                    </td>
+                    <td>
+                        <div class="text-truncate" style="max-width: 200px;" title="${c.shortDescription}">
+                            ${c.shortDescription || 'No description'}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge badge-priority ${getPriorityClass(c.priority)}">
+                            ${c.priority || 'Normal'}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge ${getStatusClass(c.status)}">
+                            ${c.status}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge sla-badge ${getSlaClass(c.slaBreachTime)}" 
+                              data-sla="${c.slaBreachTime || ''}">
+                            ${formatSla(c.slaBreachTime)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-outline-primary" 
+                                    onclick="openTicketModal(${c.id})" 
+                                    title="View Details">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-chat" 
+                                    data-id="${c.id}" 
+                                    data-ticket-id="${c.ticketId}" 
+                                    title="Chat">
+                                <i class="bi bi-chat-dots"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                complaintsBody.appendChild(tr);
+            });
+
+            renderPagination(currentPage, totalPages);
+        }
+
+        // Enhanced pagination rendering
+        function renderPagination(current, total) {
+            pagination.innerHTML = '';
+            
+            if (total <= 1) return;
+
+            // Previous button
+            const prevLi = document.createElement('li');
+            prevLi.className = `page-item ${current <= 1 ? 'disabled' : ''}`;
+            prevLi.innerHTML = `<a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a>`;
+            if (current > 1) {
+                prevLi.addEventListener('click', (e) => { 
+                    e.preventDefault(); 
+                    currentPage = current - 1; 
+                    render(); 
+                });
+            }
+            pagination.appendChild(prevLi);
+
+            // Page numbers
+            const startPage = Math.max(1, current - 2);
+            const endPage = Math.min(total, current + 2);
+
+            if (startPage > 1) {
+                const firstLi = document.createElement('li');
+                firstLi.className = 'page-item';
+                firstLi.innerHTML = '<a class="page-link" href="#">1</a>';
+                firstLi.addEventListener('click', (e) => { 
+                    e.preventDefault(); 
+                    currentPage = 1; 
+                    render(); 
+                });
+                pagination.appendChild(firstLi);
+
+                if (startPage > 2) {
+                    const ellipsisLi = document.createElement('li');
+                    ellipsisLi.className = 'page-item disabled';
+                    ellipsisLi.innerHTML = '<span class="page-link">...</span>';
+                    pagination.appendChild(ellipsisLi);
+                }
+            }
+
+            for (let p = startPage; p <= endPage; p++) {
+                const li = document.createElement('li');
+                li.className = `page-item ${p === current ? 'active' : ''}`;
+                li.innerHTML = `<a class="page-link" href="#">${p}</a>`;
+                li.addEventListener('click', (e) => { 
+                    e.preventDefault(); 
+                    currentPage = p; 
+                    render(); 
+                });
+                pagination.appendChild(li);
+            }
+
+            if (endPage < total) {
+                if (endPage < total - 1) {
+                    const ellipsisLi = document.createElement('li');
+                    ellipsisLi.className = 'page-item disabled';
+                    ellipsisLi.innerHTML = '<span class="page-link">...</span>';
+                    pagination.appendChild(ellipsisLi);
+                }
+
+                const lastLi = document.createElement('li');
+                lastLi.className = 'page-item';
+                lastLi.innerHTML = `<a class="page-link" href="#">${total}</a>`;
+                lastLi.addEventListener('click', (e) => { 
+                    e.preventDefault(); 
+                    currentPage = total; 
+                    render(); 
+                });
+                pagination.appendChild(lastLi);
+            }
+
+            // Next button
+            const nextLi = document.createElement('li');
+            nextLi.className = `page-item ${current >= total ? 'disabled' : ''}`;
+            nextLi.innerHTML = `<a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a>`;
+            if (current < total) {
+                nextLi.addEventListener('click', (e) => { 
+                    e.preventDefault(); 
+                    currentPage = current + 1; 
+                    render(); 
+                });
+            }
+            pagination.appendChild(nextLi);
+        }
+
+        // Utility functions for styling
+        function getPriorityClass(priority) {
+            switch(priority) {
+                case 'Urgent': return 'badge-urgent';
+                case 'High': return 'badge-high';
+                case 'Normal': return 'badge-normal';
+                case 'Low': return 'badge-low';
+                default: return 'badge-normal';
+            }
+        }
+
+        function getStatusClass(status) {
+            switch(status) {
+                case 'Open': return 'bg-info';
+                case 'In-Progress': return 'bg-warning';
+                case 'Resolved': return 'bg-success';
+                case 'Closed': return 'bg-secondary';
+                default: return 'bg-secondary';
+            }
+        }
+
+        function getSlaClass(slaTime) {
+            if (!slaTime) return 'bg-secondary';
+            return new Date(slaTime) < new Date() ? 'bg-danger' : 'bg-success';
+        }
+
+        function formatSla(slaTime) {
+            if (!slaTime) return 'N/A';
+            const slaDate = new Date(slaTime);
+            const now = new Date();
+            
+            if (slaDate < now) return 'Breached';
+            
+            const diff = slaDate - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const days = Math.floor(hours / 24);
+            
+            if (days > 0) return `${days}d left`;
+            if (hours > 0) return `${hours}h left`;
+            return 'Due soon';
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        // Event listeners
+        searchBtn.addEventListener('click', () => { currentPage = 1; applyFilters(); render(); });
+        statusFilter.addEventListener('change', () => { currentPage = 1; applyFilters(); render(); });
+        priorityFilter.addEventListener('change', () => { currentPage = 1; applyFilters(); render(); });
+        perPage.addEventListener('change', () => { currentPage = 1; render(); });
+
+        // Search on Enter key
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                currentPage = 1;
+                applyFilters();
+                render();
+            }
+        });
+
+        // Chat event listeners
+        chatCloseBtn.addEventListener('click', closeChatPopup);
+        chatSendBtn.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendChatMessage();
+            }
+        });
+
+        // Auto-resize chat input
+        chatInput.addEventListener('input', () => {
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + 'px';
+        });
+
+        // Close chat on overlay click
+        chatOverlay.addEventListener('click', (e) => {
+            if (e.target === chatOverlay) {
+                closeChatPopup();
+            }
+        });
+
+        // Close chat on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && chatOverlay.style.display === 'flex') {
+                closeChatPopup();
+            }
+        });
+
+        // Handle chat button clicks
+        document.addEventListener('click', (e) => {
+            const chatBtn = e.target.closest('.btn-chat');
+            if (chatBtn) {
+                const id = chatBtn.dataset.id;
+                const ticketId = chatBtn.dataset.ticketId;
+                openChatPopup(id, ticketId);
+            }
+        });
+
+        // Chat Functions (keeping existing implementation)
+        function openChatPopup(complaintId, ticketId) {
+            currentChatComplaintId = complaintId;
+            chatTitle.textContent = `Chat - ${ticketId || `Complaint #${complaintId}`}`;

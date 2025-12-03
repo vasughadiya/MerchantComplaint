@@ -1,0 +1,594 @@
+﻿<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New Complaint - Merchant Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/merchant-navbar.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+        }
+        .main-content {
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar will be automatically injected here by merchant-navbar.js -->
+
+    <div class="container-fluid px-4 main-content">
+        <!-- Page content remains the same -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-plus-circle me-2"></i>Submit New Complaint</h5>
+                        <small class="text-muted">Fill in the details below to register your complaint</small>
+                    </div>
+                    
+                    <div class="card-body">
+                        <form id="complaint-form">
+                            <!-- Merchant Information Section -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3">
+                                    <i class="bi bi-building me-2"></i>Merchant Information
+                                </h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Merchant Name <span class="text-danger">*</span></label>
+                                        <input id="merchantName" class="form-control" required 
+                                               placeholder="Enter your merchant name" readonly/>
+                                        <div class="form-text">This name will be displayed in your complaints</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Merchant ID</label>
+                                        <input id="merchantCode" class="form-control" readonly 
+                                               placeholder="Auto-generated ID"/>
+                                        <div class="form-text">Your unique merchant identifier</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Complaint Details Section -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>Complaint Information
+                                </h6>
+                                
+                                <div class="mb-3">
+                                    <label for="categoryId" class="form-label">Category <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="categoryId" required>
+                                        <option value="">Loading categories...</option>
+                                    </select>
+                                    <div class="form-text">Select the category that best describes your complaint</div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="priority" class="form-label">Priority <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="priority" required>
+                                            <option value="Normal">Normal</option>
+                                            <option value="High">High</option>
+                                            <option value="Urgent">Urgent</option>
+                                        </select>
+                                        <div class="form-text">Choose priority based on urgency</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="deviceOrderId" class="form-label">Device / Order Reference</label>
+                                        <input id="deviceOrderId" class="form-control" 
+                                               placeholder="Enter device ID or order reference" />
+                                        <div class="form-text">Optional: Related device or order number</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="shortDescription" class="form-label">Description of Issue <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="shortDescription" rows="4" required
+                                              placeholder="Describe your issue in detail. Include steps to reproduce, expected vs actual behavior, and any relevant information."></textarea>
+                                    <div class="form-text">Provide a clear and detailed description of the problem</div>
+                                </div>
+                            </div>
+
+                            <!-- Attachments Section -->
+                            <div class="mb-4">
+                                <h6 class="text-muted mb-3">
+                                    <i class="bi bi-paperclip me-2"></i>Attachments
+                                </h6>
+                                
+                                <div class="mb-3">
+                                    <label for="attachments" class="form-label">Upload Files</label>
+                                    <input class="form-control" type="file" id="attachments" multiple
+                                           accept="image/*,application/pdf,video/mp4">
+                                    <div class="form-text">
+                                        <small>Supported formats: Images (JPG, PNG, GIF, WebP), PDF, Video (MP4)</small><br>
+                                        <small>Maximum file size: 8 MB per file, 25 MB total</small>
+                                    </div>
+                                    <div id="fileError" class="text-danger small mt-1 d-none"></div>
+                                    <div class="file-preview mt-3" id="filePreview"></div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Section -->
+                            <div class="d-flex gap-3 justify-content-end pt-3 border-top">
+                                <a href="dashboard.html" class="btn btn-outline-light">
+                                    <i class="bi bi-x-lg me-2"></i>Cancel
+                                </a>
+                                <button type="submit" id="submitBtn" class="btn btn-primary">
+                                    <i class="bi bi-send me-2"></i>Submit Complaint
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Help Section -->
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <i class="bi bi-info-circle fs-1 text-info"></i>
+                                <h6 class="mt-2">Need Help?</h6>
+                                <p class="small text-muted">Contact our support team if you need assistance with submitting your complaint.</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <i class="bi bi-clock-history fs-1 text-warning"></i>
+                                <h6 class="mt-2">Response Time</h6>
+                                <p class="small text-muted">We typically respond to complaints within 24-48 hours during business days.</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <i class="bi bi-shield-check fs-1 text-success"></i>
+                                <h6 class="mt-2">Secure & Private</h6>
+                                <p class="small text-muted">Your complaint data is encrypted and handled with strict confidentiality.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/merchant-navbar.js"></script>
+    <script>
+        // Auto-detect API base URL based on environment
+        function getApiBaseUrl() {
+            if (window.location.port === '8880' || window.location.port === '8881') {
+                return window.location.origin;
+            }
+            return window.API_BASE_URL || 'http://localhost:5000';
+        }
+        
+        const API_BASE_URL = getApiBaseUrl();
+        const token = localStorage.getItem('jwtToken');
+        
+        if (!token) { 
+            window.location.href = 'login.html'; 
+        }
+
+        // DOM Elements
+        const categorySelect = document.getElementById('categoryId');
+        const complaintForm = document.getElementById('complaint-form');
+        const submitBtn = document.getElementById('submitBtn');
+        const attachmentsInput = document.getElementById('attachments');
+        const filePreview = document.getElementById('filePreview');
+        const fileError = document.getElementById('fileError');
+        const merchantNameEl = document.getElementById('merchantName');
+        const merchantCodeEl = document.getElementById('merchantCode');
+        const deviceOrderEl = document.getElementById('deviceOrderId');
+
+        // Validation limits
+        const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf', 'video/mp4'];
+        const MAX_PER_FILE = 8 * 1024 * 1024; // 8 MB
+        const MAX_TOTAL = 25 * 1024 * 1024; // 25 MB
+
+        let selectedFiles = []; // Array of File
+
+        // Initialize page
+        window.addEventListener('load', () => { 
+            checkMerchantActivation();
+            populateCategories(); 
+            loadProfile(); 
+        });
+
+        // Check merchant activation status before allowing access
+        async function checkMerchantActivation() {
+            try {
+                const statusRes = await fetch(`${API_BASE_URL}/api/merchants/status`, { 
+                    headers: { Authorization: `Bearer ${token}` } 
+                });
+                
+                if (statusRes.ok) {
+                    const statusData = await statusRes.json();
+                    if (!statusData.isActive) {
+                        console.log('Merchant is deactivated, redirecting...');
+                        showToast('Your account has been deactivated. You cannot submit new complaints.', 'danger');
+                        setTimeout(() => {
+                            window.location.href = 'account-deactivated.html';
+                        }, 2000);
+                        return;
+                    }
+                } else if (statusRes.status === 403 || statusRes.status === 401) {
+                    window.location.href = 'account-deactivated.html';
+                    return;
+                }
+            } catch (e) {
+                console.error('Error checking merchant activation:', e);
+                // Continue loading the page, but the API calls will fail if deactivated
+            }
+        }
+
+        // Load categories
+        async function populateCategories() {
+            try {
+                showLoading(categorySelect, 'Loading categories...');
+                
+                const response = await fetch(`${API_BASE_URL}/api/complaints/categories`);
+                
+                if (!response.ok) throw new Error('Failed to load categories');
+                
+                const categories = await response.json();
+                
+                categorySelect.innerHTML = '<option value="">-- Select a Category --</option>';
+                categories.forEach(cat => { 
+                    const opt = document.createElement('option'); 
+                    opt.value = cat.id; 
+                    opt.textContent = cat.name; 
+                    categorySelect.appendChild(opt); 
+                });
+                
+                if (categories.length === 0) {
+                    categorySelect.innerHTML = '<option value="">No categories available</option>';
+                }
+                
+            } catch (e) { 
+                console.error('Error loading categories:', e);
+                categorySelect.innerHTML = '<option value="">Failed to load categories</option>';
+                showToast('Failed to load categories. Please refresh the page.', 'danger');
+            }
+        }
+
+        // Load merchant profile
+        async function loadProfile() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/complaints/merchant/me`, { 
+                    headers: { Authorization: `Bearer ${token}` } 
+                });
+                
+                if (!res.ok) {
+                    if (res.status === 404) {
+                        showToast('Please complete your profile first to submit complaints', 'warning');
+                        setTimeout(() => {
+                            window.location.href = 'profile.html';
+                        }, 2000);
+                        return;
+                    }
+                    
+                    if (res.status === 403) {
+                        window.location.href = 'account-deactivated.html';
+                        return;
+                    }
+                    
+                    throw new Error('Failed to load profile');
+                }
+                
+                const data = await res.json();
+                merchantNameEl.value = data.merchantName || '';
+                merchantCodeEl.value = data.merchantCode || data.merchantId || '';
+
+                // If no merchant name is set, redirect to profile
+                if (!data.merchantName || data.merchantName.trim() === '') {
+                    showToast('Please set your merchant name in your profile before submitting complaints', 'warning');
+                    setTimeout(() => {
+                        window.location.href = 'profile.html';
+                    }, 2000);
+                    return;
+                }
+                
+            } catch (e) { 
+                console.error('Error loading profile:', e); 
+                showToast('Error loading merchant profile. Some fields may not be pre-filled.', 'warning');
+            }
+        }
+
+        // File handling
+        attachmentsInput.addEventListener('change', (e) => {
+            fileError.classList.add('d-none');
+            const files = Array.from(e.target.files || []);
+            const invalid = [];
+            let total = selectedFiles.reduce((s, f) => s + f.size, 0);
+
+            files.forEach(f => {
+                if (!ALLOWED_TYPES.includes(f.type)) {
+                    invalid.push(`${f.name}: unsupported type`);
+                } else if (f.size > MAX_PER_FILE) {
+                    invalid.push(`${f.name}: exceeds ${MAX_PER_FILE / 1024 / 1024}MB`);
+                } else {
+                    total += f.size;
+                }
+            });
+
+            if (total > MAX_TOTAL) {
+                invalid.push(`Total attachments exceed ${MAX_TOTAL / 1024 / 1024}MB`);
+            }
+
+            if (invalid.length) { 
+                fileError.textContent = invalid.join('; '); 
+                fileError.classList.remove('d-none'); 
+                return; 
+            }
+
+            // Add to selectedFiles and render preview
+            files.forEach(f => selectedFiles.push(f));
+            renderPreviews();
+            
+            // Reset input to allow re-selecting same file
+            attachmentsInput.value = '';
+        });
+
+        function renderPreviews() {
+            filePreview.innerHTML = '';
+            
+            selectedFiles.forEach((f, idx) => {
+                const div = document.createElement('div');
+                div.className = 'file-item';
+                
+                const thumb = document.createElement('div');
+                thumb.className = 'file-thumb d-flex align-items-center justify-content-center';
+                
+                if (f.type.startsWith('image/')) {
+                    const img = document.createElement('img');
+                    img.src = URL.createObjectURL(f);
+                    img.style.width = '100%';
+                    img.style.height = '100%';
+                    img.style.objectFit = 'cover';
+                    img.style.borderRadius = '4px';
+                    img.onload = () => URL.revokeObjectURL(img.src);
+                    thumb.appendChild(img);
+                } else if (f.type === 'application/pdf') { 
+                    thumb.innerHTML = '<i class="bi bi-file-pdf text-danger fs-4"></i>';
+                } else if (f.type.startsWith('video/')) { 
+                    thumb.innerHTML = '<i class="bi bi-file-play text-primary fs-4"></i>';
+                } else { 
+                    thumb.innerHTML = '<i class="bi bi-file-earmark text-muted fs-4"></i>';
+                }
+
+                const meta = document.createElement('div');
+                meta.className = 'flex-grow-1 ms-2';
+                meta.innerHTML = `
+                    <div class="fw-medium" style="font-size:13px">${f.name}</div>
+                    <div class="text-muted small">${formatFileSize(f.size)}</div>
+                `;
+                
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'remove-file btn-close btn-close-white ms-2';
+                removeBtn.setAttribute('aria-label', 'Remove file');
+                removeBtn.addEventListener('click', () => { 
+                    selectedFiles.splice(idx, 1); 
+                    renderPreviews(); 
+                });
+                
+                div.appendChild(thumb);
+                div.appendChild(meta);
+                div.appendChild(removeBtn);
+                filePreview.appendChild(div);
+            });
+        }
+
+        // Form submission
+        complaintForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i>Submitting...';
+
+            try {
+                // Basic form validation
+                const categoryId = categorySelect.value;
+                const priority = document.getElementById('priority').value;
+                const shortDescription = document.getElementById('shortDescription').value.trim();
+                const deviceOrder = deviceOrderEl.value.trim();
+                const merchantName = merchantNameEl.value.trim();
+
+                if (!categoryId || !shortDescription || !merchantName) { 
+                    throw new Error('Please fill all required fields (Category, Merchant Name, and Description)');
+                }
+
+                if (shortDescription.length < 10) {
+                    throw new Error('Description must be at least 10 characters long');
+                }
+
+                // Update merchant profile if merchant name has changed
+                try {
+                    await updateMerchantProfile();
+                } catch (e) {
+                    console.error('Failed to update merchant profile:', e);
+                    // Continue with complaint submission even if profile update fails
+                }
+
+                // Prepare FormData
+                const formData = new FormData();
+                formData.append('categoryId', categoryId);
+                formData.append('priority', priority);
+                formData.append('shortDescription', shortDescription);
+                if (deviceOrder) formData.append('deviceOrOrderId', deviceOrder);
+
+                // Append files
+                selectedFiles.forEach(f => formData.append('files', f));
+
+                const res = await fetch(`${API_BASE_URL}/api/complaints`, {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${token}` },
+                    body: formData
+                });
+
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    
+                    if (res.status === 403) {
+                        window.location.href = 'account-deactivated.html';
+                        return;
+                    }
+                    
+                    throw new Error(errorText || `HTTP ${res.status}: Failed to submit complaint`);
+                }
+
+                const result = await res.json();
+                
+                showToast('Complaint submitted successfully! Redirecting to dashboard...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+                
+            } catch (err) { 
+                console.error('Submission error:', err); 
+                showToast(err.message || 'Failed to submit complaint. Please try again.', 'danger');
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+            }
+        });
+
+        async function updateMerchantProfile() {
+            const merchantName = merchantNameEl.value.trim();
+            if (!merchantName) return;
+
+            const res = await fetch(`${API_BASE_URL}/api/complaints/merchant/me`, {
+                method: 'PUT',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}` 
+                },
+                body: JSON.stringify({
+                    merchantName: merchantName
+                })
+            });
+
+            if (!res.ok && res.status !== 404) {
+                console.warn('Failed to update merchant profile, but continuing with complaint submission');
+            }
+        }
+
+        // Utility functions
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function showLoading(element, text) {
+            element.innerHTML = `<option value="">${text}</option>`;
+            element.disabled = true;
+            setTimeout(() => {
+                element.disabled = false;
+            }, 100);
+        }
+
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-bg-${type} border-0 show`;
+            toast.setAttribute('role', 'alert');
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-${getToastIcon(type)} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            toastContainer.appendChild(toast);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.remove();
+                }
+            }, 5000);
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'danger': return 'exclamation-triangle';
+                case 'warning': return 'exclamation-triangle';
+                case 'info': return 'info-circle';
+                default: return 'info-circle';
+            }
+        }
+
+        // Auto-save draft (optional enhancement)
+        let saveTimer;
+        function autoSaveDraft() {
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => {
+                const draft = {
+                    categoryId: categorySelect.value,
+                    priority: document.getElementById('priority').value,
+                    shortDescription: document.getElementById('shortDescription').value,
+                    deviceOrderId: deviceOrderEl.value,
+                    timestamp: new Date().toISOString()
+                };
+                localStorage.setItem('complaint_draft', JSON.stringify(draft));
+            }, 2000);
+        }
+
+        // Load draft on page load
+        function loadDraft() {
+            const draft = localStorage.getItem('complaint_draft');
+            if (draft) {
+                try {
+                    const data = JSON.parse(draft);
+                    const draftAge = new Date() - new Date(data.timestamp);
+                    
+                    // Only load if draft is less than 24 hours old
+                    if (draftAge < 24 * 60 * 60 * 1000) {
+                        if (data.categoryId) categorySelect.value = data.categoryId;
+                        if (data.priority) document.getElementById('priority').value = data.priority;
+                        if (data.shortDescription) document.getElementById('shortDescription').value = data.shortDescription;
+                        if (data.deviceOrderId) deviceOrderEl.value = data.deviceOrderId;
+                        
+                        showToast('Draft restored from previous session', 'info');
+                    } else {
+                        localStorage.removeItem('complaint_draft');
+                    }
+                } catch (e) {
+                    localStorage.removeItem('complaint_draft');
+                }
+            }
+        }
+
+        // Add auto-save listeners
+        ['input', 'change'].forEach(event => {
+            [categorySelect, document.getElementById('priority'), 
+             document.getElementById('shortDescription'), deviceOrderEl].forEach(el => {
+                el.addEventListener(event, autoSaveDraft);
+            });
+        });
+
+        // Load draft after categories are loaded
+        setTimeout(loadDraft, 1000);
+
+        // Clear draft on successful submission
+        complaintForm.addEventListener('submit', () => {
+            localStorage.removeItem('complaint_draft');
+        });
+    </script>
+</body>
+
+</html>
