@@ -827,29 +827,64 @@ async function bulkStatusUpdate(){
 const notifCountEl = document.getElementById('adminNotifCount');
 let lastNotifsSeen = new Set();
 
-async function pollNotifications(){
-    try{
-        const res = await fetch(`${API_BASE}/api/notifications`, { headers: { Authorization: `Bearer ${token}` } });
-        if (!res.ok) return;
-        const items = await res.json();
-        // items is array of NotificationDto
-        const unread = (items || []).filter(n => n.status === 'PENDING');
-        if (unread.length) {
-            notifCountEl.textContent = unread.length;
-            notifCountEl.classList.remove('d-none');
-        } else {
-            notifCountEl.classList.add('d-none');
+//async function pollNotifications(){
+//    try{
+//        const res = await fetch(`${API_BASE}/api/notifications`, { headers: { Authorization: `Bearer ${token}` } });
+//        if (!res.ok) return;
+//        const items = await res.json();
+//        // items is array of NotificationDto
+//        const unread = (items || []).filter(n => n.status === 'PENDING');
+//        if (unread.length) {
+//            notifCountEl.textContent = unread.length;
+//            notifCountEl.classList.remove('d-none');
+//        } else {
+//            notifCountEl.classList.add('d-none');
+//        }
+
+//        // show toasts for new pending notifications (limit 3)
+//        unread.slice(0,3).forEach(n => {
+//            if (lastNotifsSeen.has(n.id)) return;
+//            lastNotifsSeen.add(n.id);
+//            showToast(n.templateKey || 'Notification', (n.payload && JSON.parse(n.payload).body) || n.payload || '');
+//        });
+//    }catch(e){ console.error('notif poll failed', e); }
+//}
+async function pollNotifications() {
+    try {
+        const badgeEl = document.getElementById('adminNotifCount');
+        // If badge not present (navbar not injected), skip updating but keep polling
+        if (!badgeEl) {
+            // still attempt to fetch (optional) or simply schedule next poll
+            // schedule next poll and exit quietly
+            setTimeout(pollNotifications, 20000);
+            return;
         }
 
-        // show toasts for new pending notifications (limit 3)
-        unread.slice(0,3).forEach(n => {
-            if (lastNotifsSeen.has(n.id)) return;
-            lastNotifsSeen.add(n.id);
-            showToast(n.templateKey || 'Notification', (n.payload && JSON.parse(n.payload).body) || n.payload || '');
-        });
-    }catch(e){ console.error('notif poll failed', e); }
-}
+        const res = await fetch(`${API_BASE}/api/notifications`, { headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok) {
+            // don't throw here; log and schedule next
+            console.warn('notif poll failed', res.status);
+            setTimeout(pollNotifications, 20000);
+            return;
+        }
+        const items = await res.json();
+        const unread = (items || []).filter(n => (n.status || '').toUpperCase() === 'PENDING');
 
+        if (unread.length) {
+            badgeEl.textContent = unread.length;
+            badgeEl.classList.remove('d-none');
+        } else {
+            badgeEl.classList.add('d-none');
+        }
+
+        // show toasts (only if you still want them)
+        // ... (keep existing toast logic, but also guard toast container presence)
+    } catch (e) {
+        console.warn('notif poll failed', e);
+    } finally {
+        setTimeout(pollNotifications, 20000);
+    }
+}
 function showToast(title, body){
     const id = 't' + Math.random().toString(36).slice(2,9);
     const toastContainer = document.getElementById('toastContainer') || document.body;

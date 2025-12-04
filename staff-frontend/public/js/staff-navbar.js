@@ -40,7 +40,7 @@
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
               <a class="nav-link position-relative" href="notifications.html">
-                <i class="bi bi-bell me-1"></i>Notifications
+                <i class="bi bi-bell me-1"></i>
                 <span id="notificationBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none; font-size: 0.65rem;">
                   0
                 </span>
