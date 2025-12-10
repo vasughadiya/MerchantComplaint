@@ -213,10 +213,19 @@ async function loadAdminProfile() {
 }
 
 /* ---------- Notifications polling (role-aware) ---------- */
+/* ---------- Notifications polling (role-aware, fixed) ---------- */
 async function pollNotifications() {
     const API_BASE = getApiBase();
     const token = localStorage.getItem('adminJwtToken') || localStorage.getItem('staffJwtToken');
-    if (!token) return scheduleNext();
+
+    // If no token, hide badge and stop polling
+    if (!token) {
+        const badgeEl = document.getElementById('adminNotifCount');
+        if (badgeEl) {
+            badgeEl.classList.add('d-none');
+        }
+        return; // don't keep polling without a valid session
+    }
 
     const role = getTokenRole(token);
     const preferStaff = role && String(role).toLowerCase().includes('support');
@@ -226,22 +235,33 @@ async function pollNotifications() {
         : [`${API_BASE}/api/notifications`, `${API_BASE}/api/staff/notifications`];
 
     let notifications = null;
+
     for (const url of tryUrls) {
         try {
             const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+
             if (res.status === 401 || res.status === 403) {
+                // Unauthorized -> clear tokens and redirect, no more polling
                 localStorage.removeItem('adminJwtToken');
                 localStorage.removeItem('staffJwtToken');
                 window.location.href = 'index.html';
                 return;
             }
-            if (res.status === 404) continue;
-            if (!res.ok) continue;
+
+            if (res.status === 404) continue; // try next URL
+            if (!res.ok) continue;            // skip and try next
+
             notifications = await res.json();
+
+            // Optional hook: allow pages to react to raw notification list
             if (window.onNotificationsUpdate) {
-                try { window.onNotificationsUpdate(notifications); } catch (e) { console.debug(e); }
+                try {
+                    window.onNotificationsUpdate(notifications);
+                } catch (e) {
+                    console.debug(e);
+                }
             }
-            break;
+            break; // we got valid data, stop trying URLs
         } catch (err) {
             console.debug(`Notifications fetch error at ${url}:`, err);
         }
@@ -249,22 +269,27 @@ async function pollNotifications() {
 
     try {
         const badgeEl = document.getElementById('adminNotifCount');
-        if (!badgeEl) return scheduleNext();
-        const unreadCount = (notifications || []).filter(n => (n.status || '').toUpperCase() === 'PENDING').length;
-        if (unreadCount > 0) {
-            badgeEl.textContent = unreadCount;
-            badgeEl.classList.remove('d-none');
-        } else {
-            badgeEl.classList.add('d-none');
+        if (badgeEl) {
+            const unreadCount = (notifications || []).filter(
+                n => (n.status || '').toUpperCase() === 'PENDING'
+            ).length;
+
+            if (unreadCount > 0) {
+                // match merchant behavior: cap at 99+
+                badgeEl.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                badgeEl.classList.remove('d-none');
+            } else {
+                badgeEl.classList.add('d-none');
+            }
         }
     } catch (err) {
         console.debug('Error updating notification badge:', err);
     }
 
-    function scheduleNext() {
-        setTimeout(pollNotifications, 20000);
-    }
+    // 🔥 Always schedule the next poll (this was missing / trapped before)
+    setTimeout(pollNotifications, 30000); // 30s like merchant
 }
+
 
 /* ---------- logout ---------- */
 function logout() {
