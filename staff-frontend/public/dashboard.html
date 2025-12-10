@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="css/dark-theme.css">
+    <link rel="stylesheet" href="css/staff-navbar.css">
     <style>
         * {
             margin: 0;
@@ -60,10 +61,10 @@
             transition: all 0.3s ease;
         }
 
-        .btn-notif:hover {
-            background: rgba(59, 130, 246, 0.2);
-            transform: translateY(-1px);
-        }
+            .btn-notif:hover {
+                background: rgba(59, 130, 246, 0.2);
+                transform: translateY(-1px);
+            }
 
         .notif-badge {
             position: absolute;
@@ -89,10 +90,10 @@
             transition: all 0.3s ease;
         }
 
-        .dropdown-toggle:hover {
-            background: rgba(59, 130, 246, 0.2);
-            border-color: rgba(59, 130, 246, 0.3);
-        }
+            .dropdown-toggle:hover {
+                background: rgba(59, 130, 246, 0.2);
+                border-color: rgba(59, 130, 246, 0.3);
+            }
 
         .dropdown-menu {
             background: rgba(30, 41, 59, 0.95);
@@ -110,10 +111,10 @@
             transition: all 0.2s ease;
         }
 
-        .dropdown-item:hover {
-            background: rgba(59, 130, 246, 0.15);
-            color: #3b82f6;
-        }
+            .dropdown-item:hover {
+                background: rgba(59, 130, 246, 0.15);
+                color: #3b82f6;
+            }
 
         .dropdown-divider {
             border-color: rgba(71, 85, 105, 0.3);
@@ -152,17 +153,17 @@
             height: 100%;
         }
 
-        .stats-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-            border-color: #3b82f6;
-        }
+            .stats-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                border-color: #3b82f6;
+            }
 
-        .stats-card.active {
-            border-color: #3b82f6;
-            border-width: 2px;
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
-        }
+            .stats-card.active {
+                border-color: #3b82f6;
+                border-width: 2px;
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+            }
 
         .stats-icon {
             width: 50px;
@@ -204,14 +205,14 @@
             padding: 1.25rem 1.5rem;
         }
 
-        .card-header h5 {
-            margin: 0;
-            font-weight: 600;
-        }
+            .card-header h5 {
+                margin: 0;
+                font-weight: 600;
+            }
 
-        .card-header small {
-            color: #94a3b8;
-        }
+            .card-header small {
+                color: #94a3b8;
+            }
 
         .card-body {
             padding: 1.5rem;
@@ -225,16 +226,16 @@
             border-radius: 8px;
         }
 
-        .form-control:focus, .form-select:focus {
-            background: rgba(30, 41, 59, 0.9);
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-            color: #f1f5f9;
-        }
+            .form-control:focus, .form-select:focus {
+                background: rgba(30, 41, 59, 0.9);
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+                color: #f1f5f9;
+            }
 
-        .form-control::placeholder {
-            color: #64748b;
-        }
+            .form-control::placeholder {
+                color: #64748b;
+            }
 
         .form-label {
             color: #94a3b8;
@@ -252,54 +253,54 @@
             transition: all 0.3s ease;
         }
 
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #2563eb, #4f46e5);
-            transform: translateY(-1px);
-            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
-        }
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #2563eb, #4f46e5);
+                transform: translateY(-1px);
+                box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+            }
 
         .btn-outline-primary {
             border-color: #3b82f6;
             color: #3b82f6;
         }
 
-        .btn-outline-primary:hover {
-            background: #3b82f6;
-            border-color: #3b82f6;
-            color: white;
-        }
+            .btn-outline-primary:hover {
+                background: #3b82f6;
+                border-color: #3b82f6;
+                color: white;
+            }
 
         .btn-outline-secondary {
             border-color: rgba(71, 85, 105, 0.5);
             color: #94a3b8;
         }
 
-        .btn-outline-secondary:hover {
-            background: rgba(71, 85, 105, 0.2);
-            border-color: rgba(71, 85, 105, 0.7);
-        }
+            .btn-outline-secondary:hover {
+                background: rgba(71, 85, 105, 0.2);
+                border-color: rgba(71, 85, 105, 0.7);
+            }
 
         .btn-outline-info {
             border-color: #14b8a6;
             color: #14b8a6;
         }
 
-        .btn-outline-info:hover {
-            background: #14b8a6;
-            border-color: #14b8a6;
-            color: white;
-        }
+            .btn-outline-info:hover {
+                background: #14b8a6;
+                border-color: #14b8a6;
+                color: white;
+            }
 
         .btn-outline-success {
             border-color: #10b981;
             color: #10b981;
         }
 
-        .btn-outline-success:hover {
-            background: #10b981;
-            border-color: #10b981;
-            color: white;
-        }
+            .btn-outline-success:hover {
+                background: #10b981;
+                border-color: #10b981;
+                color: white;
+            }
 
         .btn-chat {
             background: linear-gradient(135deg, #3b82f6, #6366f1);
@@ -307,9 +308,9 @@
             color: white;
         }
 
-        .btn-chat:hover {
-            background: linear-gradient(135deg, #2563eb, #4f46e5);
-        }
+            .btn-chat:hover {
+                background: linear-gradient(135deg, #2563eb, #4f46e5);
+            }
 
         /* Table Styles - Enhanced Dark Theme with Readable Text */
         .table {
@@ -317,37 +318,37 @@
             background: transparent;
         }
 
-        .table thead th {
-            background: rgba(15, 23, 42, 0.8);
-            color: #94a3b8;
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
-            padding: 1rem;
-        }
+            .table thead th {
+                background: rgba(15, 23, 42, 0.8);
+                color: #94a3b8;
+                font-weight: 600;
+                font-size: 0.875rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+                padding: 1rem;
+            }
 
-        .table tbody {
-            background: rgba(15, 23, 42, 0.3);
-        }
+            .table tbody {
+                background: rgba(15, 23, 42, 0.3);
+            }
 
-        .table tbody tr {
-            background: rgba(30, 41, 59, 0.4);
-            border-bottom: 1px solid rgba(71, 85, 105, 0.2);
-            transition: background 0.2s ease;
-        }
+                .table tbody tr {
+                    background: rgba(30, 41, 59, 0.4);
+                    border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+                    transition: background 0.2s ease;
+                }
 
-        .table tbody tr:hover {
-            background: rgba(59, 130, 246, 0.08);
-        }
+                    .table tbody tr:hover {
+                        background: rgba(59, 130, 246, 0.08);
+                    }
 
-        .table tbody td {
-            padding: 1rem;
-            vertical-align: middle;
-            background: transparent;
-            color: #f1f5f9;
-        }
+                .table tbody td {
+                    padding: 1rem;
+                    vertical-align: middle;
+                    background: transparent;
+                    color: #f1f5f9;
+                }
 
         .table-responsive {
             background: rgba(15, 23, 42, 0.2);
@@ -361,10 +362,10 @@
             font-weight: 500;
         }
 
-        .table a:hover {
-            color: #60a5fa;
-            text-decoration: underline;
-        }
+            .table a:hover {
+                color: #60a5fa;
+                text-decoration: underline;
+            }
 
         .table td,
         .table th {
@@ -450,11 +451,11 @@
             max-height: 100px;
         }
 
-        .chat-input:focus {
-            outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-        }
+            .chat-input:focus {
+                outline: none;
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            }
 
         .chat-send-btn {
             border-radius: 50%;
@@ -468,10 +469,10 @@
             transition: all 0.3s ease;
         }
 
-        .chat-send-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
-        }
+            .chat-send-btn:hover {
+                transform: scale(1.05);
+                box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            }
 
         .chat-message {
             margin-bottom: 1rem;
@@ -479,9 +480,9 @@
             flex-direction: column;
         }
 
-        .chat-message.own {
-            align-items: flex-end;
-        }
+            .chat-message.own {
+                align-items: flex-end;
+            }
 
         .message-bubble {
             max-width: 75%;
@@ -490,15 +491,15 @@
             word-wrap: break-word;
         }
 
-        .message-bubble.own {
-            background: linear-gradient(135deg, #3b82f6, #6366f1);
-            color: white;
-        }
+            .message-bubble.own {
+                background: linear-gradient(135deg, #3b82f6, #6366f1);
+                color: white;
+            }
 
-        .message-bubble.other {
-            background: rgba(71, 85, 105, 0.3);
-            color: #f1f5f9;
-        }
+            .message-bubble.other {
+                background: rgba(71, 85, 105, 0.3);
+                color: #f1f5f9;
+            }
 
         .message-time {
             font-size: 0.75rem;
@@ -533,11 +534,11 @@
             margin: 0 0.125rem;
         }
 
-        .page-link:hover {
-            background: rgba(59, 130, 246, 0.2);
-            border-color: #3b82f6;
-            color: #f1f5f9;
-        }
+            .page-link:hover {
+                background: rgba(59, 130, 246, 0.2);
+                border-color: #3b82f6;
+                color: #f1f5f9;
+            }
 
         .page-item.active .page-link {
             background: linear-gradient(135deg, #3b82f6, #6366f1);
@@ -601,12 +602,11 @@
         .text-bg-warning {
             background: linear-gradient(135deg, #f59e0b, #d97706) !important;
         }
-
     </style>
 </head>
 <body>
     <!-- Unified Navigation - Merchant Style -->
-    <nav class="navbar navbar-expand-lg">
+    <!--<nav class="navbar navbar-expand-lg">
         <div class="container-fluid px-4">
             <a class="navbar-brand" href="dashboard.html">
                 <div class="brand-icon">
@@ -677,8 +677,7 @@
                 </ul>
             </div>
         </div>
-    </nav>
-
+    </nav>-->
     <!-- Main Content -->
     <div class="container-fluid px-4 main-content">
         <!-- Page Header -->
@@ -704,7 +703,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="col-md-3">
                 <div class="stats-card" id="openCard" onclick="filterByStatus('Open')">
                     <div class="d-flex align-items-center">
@@ -718,7 +717,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="col-md-3">
                 <div class="stats-card" id="progressCard" onclick="filterByStatus('In-Progress')">
                     <div class="d-flex align-items-center">
@@ -732,7 +731,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="col-md-3">
                 <div class="stats-card" id="resolvedCard" onclick="filterByStatus('Resolved')">
                     <div class="d-flex align-items-center">
@@ -789,7 +788,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h6 class="mb-0">
@@ -888,20 +887,19 @@
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
-            
+
             <div class="chat-body" id="chatMessages">
                 <div class="empty-chat">
                     <i class="bi bi-chat-text fs-1 opacity-50"></i>
                     <p class="mt-2">No messages yet</p>
                 </div>
             </div>
-            
+
             <div class="chat-footer">
-                <textarea 
-                    id="chatInput" 
-                    class="chat-input" 
-                    placeholder="Type your message..." 
-                    rows="1"></textarea>
+                <textarea id="chatInput"
+                          class="chat-input"
+                          placeholder="Type your message..."
+                          rows="1"></textarea>
                 <button id="chatSendBtn" class="btn chat-send-btn">
                     <i class="bi bi-send text-white"></i>
                 </button>
@@ -910,6 +908,7 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/staff-navbar.js"></script>
     <script>
         // Auto-detect API base URL
         function getApiBaseUrl() {
@@ -937,7 +936,7 @@
         let currentFilter = '';
 
         // Initialize dashboard
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             console.log('Dashboard initializing...');
             loadUserProfile();
             loadDashboardStats();
@@ -965,7 +964,7 @@
             // Chat event listeners
             document.getElementById('chatCloseBtn').addEventListener('click', closeChatPopup);
             document.getElementById('chatSendBtn').addEventListener('click', sendChatMessage);
-            
+
             const chatInput = document.getElementById('chatInput');
             chatInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
@@ -1054,7 +1053,7 @@
         // Update stats cards
         function updateStatsCards(stats) {
             console.log('Updating stats cards with:', stats);
-            
+
             document.getElementById('totalTickets').textContent = stats.totalTickets || 0;
             document.getElementById('pendingTickets').textContent = stats.pendingTickets || 0;
             document.getElementById('inProgressTickets').textContent = stats.inProgressTickets || 0;
@@ -1064,7 +1063,7 @@
         // Filter by status
         function filterByStatus(status) {
             document.querySelectorAll('.stats-card').forEach(card => card.classList.remove('active'));
-            
+
             if (status === '') {
                 document.getElementById('totalCard').classList.add('active');
                 document.getElementById('filterStatus').style.display = 'none';
@@ -1091,7 +1090,7 @@
         // Load tickets
         async function loadTickets() {
             showLoading();
-            
+
             try {
                 const params = new URLSearchParams({
                     page: currentPage,
@@ -1145,40 +1144,40 @@
             noTicketsMessage.style.display = 'none';
 
             tableBody.innerHTML = tickets.map(ticket => `
-                <tr>
-                    <td>
-                        <span class="badge bg-secondary">${ticket.ticketId || ticket.id}</span>
-                    </td>
-                    <td>
-                        <a href="ticket-detail.html?id=${ticket.id}" class="text-decoration-none">
-                            ${ticket.shortDescription || 'No description'}
-                        </a>
-                    </td>
-                    <td>${ticket.merchantName || 'Unknown'}</td>
-                    <td>
-                        <span class="badge bg-${getStatusColor(ticket.status)}">${ticket.status}</span>
-                    </td>
-                    <td>
-                        <span class="badge bg-${getPriorityColor(ticket.priority)}">${ticket.priority || 'Normal'}</span>
-                    </td>
-                    <td>${ticket.categoryName || 'General'}</td>
-                    <td>${formatDate(ticket.createdAt)}</td>
-                    <td>${formatDate(ticket.updatedAt)}</td>
-                    <td>
-                        <div class="btn-group btn-group-sm">
-                            <button class="btn btn-outline-info" onclick="openChatPopup(${ticket.id}, '${ticket.ticketId || ticket.id}', '${escapeForJs(ticket.merchantName || 'Unknown')}')" title="Chat">
-                                <i class="bi bi-chat-dots"></i>
-                            </button>
-                            <a href="ticket-detail.html?id=${ticket.id}" class="btn btn-outline-primary" title="View Details">
-                                <i class="bi bi-eye"></i>
+                    <tr>
+                        <td>
+                            <span class="badge bg-secondary">${ticket.ticketId || ticket.id}</span>
+                        </td>
+                        <td>
+                            <a href="ticket-detail.html?id=${ticket.id}" class="text-decoration-none">
+                                ${ticket.shortDescription || 'No description'}
                             </a>
-                            <button class="btn btn-outline-success" onclick="openStatusModal(${ticket.id}, '${ticket.status}')" title="Update Status">
-                                <i class="bi bi-arrow-clockwise"></i>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
+                        </td>
+                        <td>${ticket.merchantName || 'Unknown'}</td>
+                        <td>
+                            <span class="badge bg-${getStatusColor(ticket.status)}">${ticket.status}</span>
+                        </td>
+                        <td>
+                            <span class="badge bg-${getPriorityColor(ticket.priority)}">${ticket.priority || 'Normal'}</span>
+                        </td>
+                        <td>${ticket.categoryName || 'General'}</td>
+                        <td>${formatDate(ticket.createdAt)}</td>
+                        <td>${formatDate(ticket.updatedAt)}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-info" onclick="openChatPopup(${ticket.id}, '${ticket.ticketId || ticket.id}', '${escapeForJs(ticket.merchantName || 'Unknown')}')" title="Chat">
+                                    <i class="bi bi-chat-dots"></i>
+                                </button>
+                                <a href="ticket-detail.html?id=${ticket.id}" class="btn btn-outline-primary" title="View Details">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <button class="btn btn-outline-success" onclick="openStatusModal(${ticket.id}, '${ticket.status}')" title="Update Status">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
         }
 
         // Setup pagination
@@ -1197,10 +1196,10 @@
             let paginationHTML = '';
 
             paginationHTML += `
-                <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
-                    <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Previous</a>
-                </li>
-            `;
+                    <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Previous</a>
+                    </li>
+                `;
 
             const startPage = Math.max(1, currentPage - 2);
             const endPage = Math.min(totalPages, currentPage + 2);
@@ -1214,10 +1213,10 @@
 
             for (let i = startPage; i <= endPage; i++) {
                 paginationHTML += `
-                    <li class="page-item ${i === currentPage ? 'active' : ''}">
-                        <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
-                    </li>
-                `;
+                        <li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                        </li>
+                    `;
             }
 
             if (endPage < totalPages) {
@@ -1228,10 +1227,10 @@
             }
 
             paginationHTML += `
-                <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
-                    <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
-                </li>
-            `;
+                    <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                        <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+                    </li>
+                `;
 
             pagination.innerHTML = paginationHTML;
         }
@@ -1248,7 +1247,7 @@
             currentTicketId = ticketId;
             document.getElementById('newStatus').value = currentStatus;
             document.getElementById('statusNotes').value = '';
-            
+
             const modal = new bootstrap.Modal(document.getElementById('statusUpdateModal'));
             modal.show();
         }
@@ -1299,29 +1298,29 @@
         // Chat functions
         function openChatPopup(complaintId, ticketId, merchantName) {
             currentChatComplaintId = complaintId;
-            
+
             document.getElementById('chatTitle').textContent = `Chat - ${ticketId}`;
             document.getElementById('chatSubtitle').textContent = `With ${merchantName}`;
-            
+
             document.getElementById('chatOverlay').style.display = 'flex';
-            
+
             loadChatMessages();
-            
+
             if (chatPollHandle) clearInterval(chatPollHandle);
             chatPollHandle = setInterval(loadChatMessages, 3000);
-            
+
             document.getElementById('chatInput').focus();
         }
 
         function closeChatPopup() {
             document.getElementById('chatOverlay').style.display = 'none';
             currentChatComplaintId = null;
-            
+
             if (chatPollHandle) {
                 clearInterval(chatPollHandle);
                 chatPollHandle = null;
             }
-            
+
             const chatInput = document.getElementById('chatInput');
             chatInput.value = '';
             chatInput.style.height = 'auto';
@@ -1329,15 +1328,15 @@
 
         async function loadChatMessages() {
             if (!currentChatComplaintId) return;
-            
+
             try {
                 const response = await fetch(`${API_BASE}/api/chat/${currentChatComplaintId}/messages`, {
-                    headers: { 
+                    headers: {
                         'Authorization': `Bearer ${token}`,
                         'Content-Type': 'application/json'
                     }
                 });
-                
+
                 if (!response.ok) {
                     if (response.status === 401) {
                         logout();
@@ -1345,12 +1344,12 @@
                     }
                     throw new Error('Failed to load messages');
                 }
-                
+
                 const messages = await response.json();
                 renderChatMessages(messages);
-                
+
                 await markChatMessagesRead();
-                
+
             } catch (error) {
                 console.error('Error loading chat messages:', error);
             }
@@ -1359,14 +1358,14 @@
         function renderChatMessages(messages) {
             const chatBody = document.getElementById('chatMessages');
             const currentUserId = getCurrentUserId();
-            
+
             if (!messages || messages.length === 0) {
                 chatBody.innerHTML = `
-                    <div class="empty-chat">
-                        <i class="bi bi-chat-text fs-1 opacity-50"></i>
-                        <p class="mt-2">No messages yet</p>
-                    </div>
-                `;
+                        <div class="empty-chat">
+                            <i class="bi bi-chat-text fs-1 opacity-50"></i>
+                            <p class="mt-2">No messages yet</p>
+                        </div>
+                    `;
                 return;
             }
 
@@ -1387,10 +1386,10 @@
         function createChatMessageElement(message, isOwn) {
             const messageEl = document.createElement('div');
             messageEl.className = `chat-message ${isOwn ? 'own' : ''}`;
-            
-            const time = new Date(message.createdAt).toLocaleTimeString([], { 
-                hour: '2-digit', 
-                minute: '2-digit' 
+
+            const time = new Date(message.createdAt).toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
             });
 
             let senderName = message.senderName;
@@ -1401,22 +1400,22 @@
             }
 
             messageEl.innerHTML = `
-                ${!isOwn ? `<div class="message-sender">${escapeHtml(senderName)}</div>` : ''} 
-                <div class="message-bubble ${isOwn ? 'own' : 'other'}">
-                    ${escapeHtml(message.message)}
-                </div>
-                <div class="message-time">${time}</div>
-            `;
+                    ${!isOwn ? `<div class="message-sender">${escapeHtml(senderName)}</div>` : ''}
+                    <div class="message-bubble ${isOwn ? 'own' : 'other'}">
+                        ${escapeHtml(message.message)}
+                    </div>
+                    <div class="message-time">${time}</div>
+                `;
 
             return messageEl;
         }
 
         async function sendChatMessage() {
             if (!currentChatComplaintId) return;
-            
+
             const chatInput = document.getElementById('chatInput');
             const message = chatInput.value.trim();
-            
+
             if (!message) return;
 
             const chatSendBtn = document.getElementById('chatSendBtn');
@@ -1445,7 +1444,7 @@
 
                 chatInput.value = '';
                 chatInput.style.height = 'auto';
-                
+
                 await loadChatMessages();
 
             } catch (error) {
@@ -1459,11 +1458,11 @@
 
         async function markChatMessagesRead() {
             if (!currentChatComplaintId) return;
-            
+
             try {
                 await fetch(`${API_BASE}/api/chat/${currentChatComplaintId}/mark-read`, {
                     method: 'POST',
-                    headers: { 
+                    headers: {
                         'Authorization': `Bearer ${token}`,
                         'Content-Type': 'application/json'
                     }
@@ -1507,16 +1506,16 @@
         function formatDate(dateString) {
             if (!dateString) return 'N/A';
             const date = new Date(dateString);
-            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         }
 
         function showError(message) {
             const alertDiv = document.createElement('div');
             alertDiv.className = 'alert alert-danger alert-dismissible fade show';
             alertDiv.innerHTML = `
-                ${message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
             document.querySelector('.container-fluid').insertBefore(alertDiv, document.querySelector('.container-fluid').firstChild);
         }
 
@@ -1524,11 +1523,11 @@
             const alertDiv = document.createElement('div');
             alertDiv.className = 'alert alert-success alert-dismissible fade show';
             alertDiv.innerHTML = `
-                ${message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
             document.querySelector('.container-fluid').insertBefore(alertDiv, document.querySelector('.container-fluid').firstChild);
-            
+
             setTimeout(() => {
                 alertDiv.remove();
             }, 3000);
